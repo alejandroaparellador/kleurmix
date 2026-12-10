@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#e9e4dc">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kleurmix">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <title>Kleurmix</title>
 <style>
 :root{--ink:#1c1a17;--ink2:#48433c;--mut:#7d766b;--bg:#e9e4dc;--paper:#fbf9f5;--paper2:rgba(251,249,245,.9);--line:rgba(28,26,23,.1);--gold:#b4862c;--acc:#c8553a;
@@ -1006,6 +1012,7 @@ const T = {
     settings: 'Ajustes', sound: 'Sonido', soundSub: 'Chorros, remover y campanas', haptics: 'Vibración', hapticsSub: 'Pequeños toques al echar pintura (Android)', stats: 'Estadísticas',
     stSolo: 'Mezclas solo', stAvg: 'Media', stBest: 'Mejor', stStreak: 'Mejor racha', stGames: 'Partidas online', stWins: 'Ganadas', reset: 'Borrar estadísticas', resetSure: 'Toca otra vez para borrarlo todo', resetDone: 'Estadísticas borradas', close: 'Cerrar',
     format: 'Partida', bestOf: (n) => `Mejor de ${n}`, unlimited: 'Ilimitado', time: 'Tiempo por color', noTime: 'Sin tiempo', secs: (n) => `${n} s`,
+    install: 'Instalar app', installIos: 'Para instalarla: pulsa Compartir ⎋ y luego «Añadir a pantalla de inicio».', installAndroid: 'Para instalarla: menú ⋮ del navegador → «Instalar aplicación» o «Añadir a pantalla de inicio».', installed: '¡Instalada!',
     endGame: 'Terminar partida', roomFull: 'La sala está llena (máx. 10)', maxP: 'máx. 10', timeUp: '¡Se acabó el tiempo!', noPaint: 'No echaste pintura', played: 'colores jugados' },
   nl: { tagline: 'Meng echte verf en raak de kleur. Onbeperkt, alleen of met vrienden.', yourName: 'Je naam', solo: 'Alleen spelen', create: 'Kamer maken', join: 'Meedoen', cfgBtn: 'Firebase instellen',
     cfgHelp: 'Plak het firebaseConfig-blok van je web-app (Firebase → Projectinstellingen). Moet databaseURL bevatten. Wordt alleen op deze telefoon bewaard: zet het ook in FIREBASE_CONFIG in het bestand zodat anderen mee kunnen doen.',
@@ -1023,6 +1030,7 @@ const T = {
     settings: 'Instellingen', sound: 'Geluid', soundSub: 'Gieten, roeren en belletjes', haptics: 'Trillen', hapticsSub: 'Kleine tikjes bij het gieten (Android)', stats: 'Statistieken',
     stSolo: 'Mengsels alleen', stAvg: 'Gemiddeld', stBest: 'Beste', stStreak: 'Beste reeks', stGames: 'Online spellen', stWins: 'Gewonnen', reset: 'Statistieken wissen', resetSure: 'Tik nog eens om alles te wissen', resetDone: 'Statistieken gewist', close: 'Sluiten',
     format: 'Spel', bestOf: (n) => `Beste van ${n}`, unlimited: 'Onbeperkt', time: 'Tijd per kleur', noTime: 'Geen tijd', secs: (n) => `${n} s`,
+    install: 'App installeren', installIos: 'Installeren: tik op Delen ⎋ en dan «Zet op beginscherm».', installAndroid: 'Installeren: browsermenu ⋮ → «App installeren» of «Toevoegen aan startscherm».', installed: 'Geïnstalleerd!',
     endGame: 'Spel beëindigen', roomFull: 'De kamer is vol (max. 10)', maxP: 'max. 10', timeUp: 'De tijd is om!', noPaint: 'Je hebt geen verf gegoten', played: 'kleuren gespeeld' },
 };
 const PNAME = { es: ['Rojo', 'Amarillo', 'Azul', 'Blanco', 'Negro'], nl: ['Rood', 'Geel', 'Blauw', 'Wit', 'Zwart'] };
@@ -1282,6 +1290,7 @@ function goHome() {
     <button class="btn acc" id="hCreate" ${ok ? '' : 'disabled'}>${t('create')}</button>
     <div class="row"><input class="inp code" id="iCode" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn ghost" id="hJoin" ${ok ? '' : 'disabled'}>${t('join')}</button></div>
     <p class="fine" style="text-align:center;margin:0">${ok ? '● ' + t('fbOk') : t('noFb')}</p>
+    ${standalone() ? '' : `<button class="btn ghost" id="hInstall" style="height:44px;font-size:15px">⤓ ${t('install')}</button><p class="fine" id="hInstallHelp" style="display:none;text-align:center;margin:0"></p>`}
     ${FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey ? '' : `<button class="btn ghost" id="hCfg" style="height:42px;font-size:14px">${t('cfgBtn')}</button>`}
   </div>`);
   const nameIn = $('#iName'); nameIn.oninput = () => { myName = nameIn.value.trim().slice(0, 16); LS.set('name', myName); };
@@ -1290,6 +1299,7 @@ function goHome() {
   $('#hCreate').onclick = createRoom;
   $('#hJoin').onclick = () => joinRoom($('#iCode').value);
   if ($('#hCfg')) $('#hCfg').onclick = showCfg;
+  if ($('#hInstall')) $('#hInstall').onclick = doInstall;
   const q = new URLSearchParams(location.search).get('sala'); if (q) $('#iCode').value = q.toUpperCase();
 }
 function showCfg() {
@@ -1517,6 +1527,20 @@ async function timeUp() {
   if (total() > 0) { doMix(true); return; }
   const res = { s: 0, de: 99, hex: '#d8d2c8', lin: [0.68, 0.64, 0.58], lab: CS.lab([0.68, 0.64, 0.58]), amts: [0, 0, 0, 0, 0], tip: t('noPaint') };
   submitOnline(res); G.result = res; G.phase = 'result'; setChip(); updateUI(); afterOnline();
+}
+
+/* ---------- install as an app ---------- */
+let deferredInstall = null;
+const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
+window.addEventListener('appinstalled', () => { deferredInstall = null; toast(t('installed')); if (G.mode === 'home') goHome(); });
+async function doInstall() {
+  if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; return; }
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const p = $('#hInstallHelp'); if (p) { p.textContent = ios ? t('installIos') : t('installAndroid'); p.style.display = ''; } else toast(ios ? t('installIos') : t('installAndroid'));
+}
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
 
 /* ---------- layout & loop ---------- */
