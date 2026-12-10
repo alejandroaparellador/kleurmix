@@ -207,6 +207,40 @@ textarea.inp{height:130px;padding:12px;font:13px/1.4 ui-monospace,monospace}
   .sh-big{font-size:40px}.btn{height:44px}.inp{height:44px}
   .score{top:50%}.num{font-size:56px}
 }
+/* round intro */
+.rintro{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;pointer-events:none;background:rgba(40,32,24,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rintro.show{display:flex;pointer-events:auto;animation:rfade .35s ease both}
+.rintro.out{animation:rout .45s ease both}
+@keyframes rfade{from{opacity:0}}@keyframes rout{to{opacity:0}}
+.ri-card{text-align:center;width:min(78vw,320px);padding:22px 22px 18px;border-radius:28px;background:var(--paper);box-shadow:0 30px 70px -30px rgba(40,25,10,.6);animation:rcard .6s cubic-bezier(.3,1.5,.4,1) both}
+@keyframes rcard{from{transform:translateY(4vh) scale(.85);opacity:0}}
+.ri-k{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ri-sw{width:min(46vw,190px);aspect-ratio:1;border-radius:50%;margin:14px auto 12px;box-shadow:inset 0 -14px 30px rgba(0,0,0,.18),inset 0 10px 24px rgba(255,255,255,.3),0 24px 50px -20px rgba(50,35,20,.6);animation:rsw 1.1s cubic-bezier(.3,1.4,.4,1) both .1s}
+@keyframes rsw{from{transform:scale(.2) rotate(-40deg);border-radius:40%}}
+.ri-name{font:italic 600 30px/1.1 var(--serif)}
+.ri-n{font:600 64px/1 var(--serif);margin-top:8px;min-height:64px;font-variant-numeric:tabular-nums}
+.ri-n.pop{animation:rpop .5s cubic-bezier(.3,1.8,.4,1)}
+.ri-n.go{font-size:36px;color:var(--acc);min-height:64px;display:flex;align-items:center;justify-content:center}
+@keyframes rpop{from{transform:scale(1.6);opacity:0}}
+/* my own result inside the round results */
+.myres{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(200,85,58,.08);box-shadow:inset 0 0 0 1px rgba(200,85,58,.18)}
+.myres i{width:30px;height:30px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.myres>div{flex:1}.myres .myt{font-size:15px;color:var(--ink);font-weight:600}
+.myres b{font:600 28px/1 var(--serif);font-variant-numeric:tabular-nums}
+/* opening splash */
+.splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 45%,#f3efe8,#dcd6cc);transition:opacity .6s ease,transform .7s cubic-bezier(.5,0,.2,1)}
+.splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.spl-pot{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fbfaf7,#d9d5ce 70%,#a8a39b);box-shadow:0 26px 50px -24px rgba(50,35,20,.7),inset 0 0 0 7px #e7e4df,inset 0 0 0 9px #b9b4ac}
+.spl-sw{position:absolute;inset:14px;border-radius:50%;background:conic-gradient(from 0deg,#dc3a34,#f6d012,#1666c0,#dc3a34,#f6d012,#1666c0,#dc3a34);opacity:0;transform:scale(.3) rotate(0);animation:spsw 1.6s cubic-bezier(.3,1.1,.4,1) .75s both;filter:saturate(1.1)}
+.spl-sw::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 45%),radial-gradient(circle,transparent 30%,rgba(0,0,0,.12) 100%)}
+@keyframes spsw{0%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1}100%{opacity:1;transform:scale(1) rotate(540deg)}}
+.spl-pot i{position:absolute;left:50%;top:-120px;width:22px;height:28px;margin-left:-11px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.4);opacity:0;animation:spdrop .7s cubic-bezier(.5,0,.9,.6) both}
+.spl-pot .d1{background:#dc3a34;margin-left:-34px;animation-delay:.05s}.spl-pot .d2{background:#f6d012;animation-delay:.25s}.spl-pot .d3{background:#1666c0;margin-left:12px;animation-delay:.45s}
+@keyframes spdrop{0%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(178px) scale(1,1.1)}100%{opacity:0;transform:translateY(190px) scale(1.8,.3)}}
+.spl-name{margin-top:26px;font:italic 600 46px/1 var(--serif);letter-spacing:-.01em;animation:spin2 .8s cubic-bezier(.3,1.4,.4,1) 1.2s both}
+.spl-tag{margin-top:10px;max-width:300px;text-align:center;font-size:15px;color:var(--mut);animation:spin2 .8s ease 1.5s both}
+.spl-skip{position:absolute;bottom:calc(var(--sab) + 26px);font-size:13px;color:var(--mut);opacity:.7;animation:spin2 .6s ease 2s both}
+@keyframes spin2{from{opacity:0;transform:translateY(12px)}}
 </style>
 </head>
 <body>
@@ -244,6 +278,11 @@ textarea.inp{height:130px;padding:12px;font:13px/1.4 ui-monospace,monospace}
 <div class="fly" id="fly"></div>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
+<div class="rintro" id="rintro"></div>
+<div class="splash" id="splash">
+  <div class="spl-pot"><i class="d1"></i><i class="d2"></i><i class="d3"></i><div class="spl-sw"></div></div>
+  <div class="spl-name">Kleurmix</div><div class="spl-tag" id="splTag"></div><div class="spl-skip" id="splSkip"></div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -796,7 +835,7 @@ class Scene3D {
     const pts = []; const ring = (rr, y) => { for (let k = 0; k < 24; k++) { const q = k / 24 * Math.PI * 2; pts.push([Math.cos(q) * rr, y, Math.sin(q) * rr]); } };
     ring(SC.R + 0.03, SC.H + 0.03); ring(SC.R + 0.03, 0);
     if (!top) for (const x of [-0.76, 0.76]) for (const y of [SC.NOZY - 0.01, SC.NOZY + 0.72]) for (const z of [-0.24, 0.2]) pts.push([x, y, z]);
-    const tgt = top ? [0, 0.3, 0] : [0, 0.85, 0.05], el = (top ? 84 : 29) * Math.PI / 180;
+    const tgt = top ? [0, 0.3, 0] : [0, 0.85, 0.05], el = (top ? 84 : 46) * Math.PI / 180;
     const ndc = (d) => {
       const eye = [tgt[0], tgt[1] + d * Math.sin(el), tgt[2] + d * Math.cos(el)], f = V3.norm(V3.sub(tgt, eye)), rr = V3.norm(V3.cross(f, [0, 1, 0])), u = V3.cross(rr, f);
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
@@ -813,7 +852,9 @@ class Scene3D {
     const e = ease.ss(this.camK), A = this.fitA, B = this.fitB;
     const L = (p, q) => p + (q - p) * e;
     const tgt = [0, L(A.tgt[1], B.tgt[1]), L(A.tgt[2], B.tgt[2])], el = L(A.el, B.el), d = L(A.d, B.d);
-    const eye = [tgt[0], tgt[1] + d * Math.sin(el), tgt[2] + d * Math.cos(el)];
+    // opening swoop: start further away, higher and turned, then glide into place
+    const ik = ease.ss(this.introK || 0), yaw = ik * 1.1, dd = d * (1 + 0.9 * ik), ee = el + ik * 0.5;
+    const eye = [tgt[0] + dd * Math.cos(ee) * Math.sin(yaw), tgt[1] + dd * Math.sin(ee), tgt[2] + dd * Math.cos(ee) * Math.cos(yaw)];
     this.eye = eye; this.V = M4.look(eye, tgt, [0, 1, 0]);
     const P = M4.persp(fy, a, 0.1, 60); P[8] += L(A.sx, B.sx); P[9] += L(A.sy, B.sy);
     this.P = P; this.PV = M4.mul(this.P, this.V);
@@ -839,6 +880,7 @@ class Scene3D {
   /* ---------- update ---------- */
   update(dt) {
     dt = Math.min(dt, 1 / 30); this.time += dt; const G = SC.G, sim = this.sim;
+    if (this.introGo && this.introK > 0) this.introK = Math.max(0, this.introK - dt / 1.9);
     for (let q = this.streams.length - 1; q >= 0; q--) {
       const s = this.streams[q];
       if (s.attached) { const k = Math.min(1, (this.time - s.t0) / 0.8); s.r0 = 0.013 + 0.02 * Math.min(1, s.rate / 12) * (0.5 + 0.5 * k); }
@@ -1027,6 +1069,7 @@ const T = {
     settings: 'Ajustes', sound: 'Sonido', soundSub: 'Chorros, remover y campanas', haptics: 'Vibración', hapticsSub: 'Pequeños toques al echar pintura (Android)', stats: 'Estadísticas',
     stSolo: 'Mezclas solo', stAvg: 'Media', stBest: 'Mejor', stStreak: 'Mejor racha', stGames: 'Partidas online', stWins: 'Ganadas', reset: 'Borrar estadísticas', resetSure: 'Toca otra vez para borrarlo todo', resetDone: 'Estadísticas borradas', close: 'Cerrar',
     format: 'Partida', bestOf: (n) => `Mejor de ${n}`, unlimited: 'Ilimitado', time: 'Tiempo por color', noTime: 'Sin tiempo', secs: (n) => `${n} s`,
+    cont: 'Continuar', waitReady: (n, m) => `Esperando a los demás · ${n}/${m} listos`, skipWait: 'Seguir sin esperar', goShout: '¡A mezclar!', newColor: 'Nuevo color', yourRes: 'Tu mezcla', tapSkip: 'toca para empezar',
     install: 'Instalar app', installIos: 'Para instalarla: pulsa Compartir ⎋ y luego «Añadir a pantalla de inicio».', installAndroid: 'Para instalarla: menú ⋮ del navegador → «Instalar aplicación» o «Añadir a pantalla de inicio».', installed: '¡Instalada!',
     endGame: 'Terminar partida', roomFull: 'La sala está llena (máx. 10)', maxP: 'máx. 10', timeUp: '¡Se acabó el tiempo!', noPaint: 'No echaste pintura', played: 'colores jugados' },
   nl: { tagline: 'Meng echte verf en raak de kleur. Onbeperkt, alleen of met vrienden.', yourName: 'Je naam', solo: 'Alleen spelen', create: 'Kamer maken', join: 'Meedoen', cfgBtn: 'Firebase instellen',
@@ -1045,6 +1088,7 @@ const T = {
     settings: 'Instellingen', sound: 'Geluid', soundSub: 'Gieten, roeren en belletjes', haptics: 'Trillen', hapticsSub: 'Kleine tikjes bij het gieten (Android)', stats: 'Statistieken',
     stSolo: 'Mengsels alleen', stAvg: 'Gemiddeld', stBest: 'Beste', stStreak: 'Beste reeks', stGames: 'Online spellen', stWins: 'Gewonnen', reset: 'Statistieken wissen', resetSure: 'Tik nog eens om alles te wissen', resetDone: 'Statistieken gewist', close: 'Sluiten',
     format: 'Spel', bestOf: (n) => `Beste van ${n}`, unlimited: 'Onbeperkt', time: 'Tijd per kleur', noTime: 'Geen tijd', secs: (n) => `${n} s`,
+    cont: 'Doorgaan', waitReady: (n, m) => `Wachten op de anderen · ${n}/${m} klaar`, skipWait: 'Verder zonder wachten', goShout: 'Mengen maar!', newColor: 'Nieuwe kleur', yourRes: 'Jouw mengsel', tapSkip: 'tik om te beginnen',
     install: 'App installeren', installIos: 'Installeren: tik op Delen ⎋ en dan «Zet op beginscherm».', installAndroid: 'Installeren: browsermenu ⋮ → «App installeren» of «Toevoegen aan startscherm».', installed: 'Geïnstalleerd!',
     endGame: 'Spel beëindigen', roomFull: 'De kamer is vol (max. 10)', maxP: 'max. 10', timeUp: 'De tijd is om!', noPaint: 'Je hebt geen verf gegoten', played: 'kleuren gespeeld' },
 };
@@ -1152,7 +1196,7 @@ function updateUI() {
   const k = Math.min(1, total() / FULL); $('#level').style.setProperty('--k', k.toFixed(3)); $('#levelT').textContent = Math.round(k * 100) + '%';
   const ready = canPour() && total() > 0 && !scene.busy();
   $('#bMix').disabled = !ready; $('#bFresh').disabled = !(canPour() && total() > 0 && !scene.busy());
-  $('#controls').classList.toggle('hidden', G.phase !== 'pour');
+  $('#controls').classList.toggle('hidden', G.phase !== 'pour' && G.phase !== 'intro');
   $('#app').classList.toggle('mixing', G.phase === 'mixing');
 }
 
@@ -1181,11 +1225,36 @@ function setTop() {
 }
 
 /* ---------- rounds ---------- */
-function newRound(target, sub) {
+function newRound(target, sub, intro) {
   G.target = target; G.sub = sub; G.amts = [0, 0, 0, 0, 0]; G.result = null; G.phase = 'pour';
-  $('#score').className = 'score'; closeSheet(); setChip(); setTop(); renderPots(); updateUI();
+  $('#score').className = 'score'; closeSheet(); setChip(); setTop(); renderPots();
   scene.setLabel(typeof sub === 'function' ? sub() : sub);
+  if (intro && intro.at - clockNow(intro.online) > 250) { G.phase = 'intro'; G.intro = intro; showRoundIntro(); }
+  updateUI();
 }
+/* ---------- round intro: the new colour is shown big, then (online) a synced 3-2-1 ---------- */
+const clockNow = (synced) => Date.now() + (synced ? (R.offset || 0) : 0);
+function showRoundIntro() {
+  const I = G.intro, el = $('#rintro'), tg = G.target;
+  el.innerHTML = `<div class="ri-card"><div class="ri-k">${esc(I.label)}</div><div class="ri-sw" style="background:${tg.hex}"></div><div class="ri-name">${esc(CS.nameText(tg.name, lang))}</div>${I.count ? '<div class="ri-n" id="riN"></div>' : `<div class="sh-k" style="margin-top:10px">${t('tapSkip')}</div>`}</div>`;
+  el.classList.remove('out'); el.classList.add('show'); I.lastN = null;
+  snd.whoosh(true);
+}
+function introTick() {
+  const I = G.intro; if (!I) return;
+  if (G.phase !== 'intro') { G.intro = null; $('#rintro').classList.remove('show'); return; }
+  const left = (I.at - clockNow(I.online)) / 1000, n = Math.ceil(left), el = $('#riN');
+  if (I.count && n !== I.lastN && el) {
+    I.lastN = n;
+    if (n >= 1 && n <= 3) { el.textContent = n; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); snd.tone(n === 1 ? 784 : 659, 0.09, 0.07, 'sine', n === 1 ? 784 : 659); vib(10); }
+  }
+  if (left <= 0) {
+    G.intro = null; G.phase = 'pour'; updateUI();
+    const r = $('#rintro'); if (I.count && el) { el.textContent = t('goShout'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop', 'go'); snd.bell(1175, 0.6, 0.06); vib([20]); }
+    setTimeout(() => { r.classList.add('out'); setTimeout(() => r.classList.remove('show', 'out'), 450); }, I.count ? 550 : 0);
+  }
+}
+$('#rintro').addEventListener('pointerdown', () => { if (G.intro && !G.intro.online) G.intro.at = Date.now(); });
 async function freshThen(fn) {
   const had = scene.landed() > 0.01 || scene.streams.length;
   G.phase = 'swap'; updateUI(); closeSheet(); $('#score').className = 'score';
@@ -1242,7 +1311,7 @@ async function reveal(res) {
   if (tier >= 2) { const r = sc.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, [res.hex, G.target.hex, '#ffffff', tier >= 4 ? '#d9ae55' : res.hex], tier >= 4 ? 80 : 30, tier >= 4 ? 1.2 : 0.8); vib(tier >= 4 ? [20, 40, 20, 40, 60] : [16, 40, 24]); }
   await sleep(tier >= 4 ? 1300 : 850);
   G.phase = 'result';
-  if (G.mode === 'solo') afterSolo(res); else afterOnline();
+  if (G.mode === 'solo') afterSolo(res); else { markDone(); afterOnline(); }
   updateUI();
 }
 
@@ -1271,7 +1340,7 @@ const roundsGrid = (list) => `<div class="rounds">${list.map((a, i) => a ? `<div
 
 /* ---------- SOLO ---------- */
 const soloSub = () => `${t('practice')} · #${solo.n + 1}`;
-function startSolo() { G.mode = 'solo'; G.roundKey = null; freshThen(() => newRound(CS.target('solo:' + Date.now() + ':' + Math.random()), soloSub)); }
+function startSolo() { G.mode = 'solo'; G.roundKey = null; freshThen(() => newRound(CS.target('solo:' + Date.now() + ':' + Math.random()), soloSub, { at: Date.now() + 1700, label: t('newColor') + ' · #' + (solo.n + 1), count: false, online: false })); }
 function afterSolo(res) {
   const prev = solo.streak;
   solo.n++; solo.sum += res.s; solo.best = Math.max(solo.best, res.s);
@@ -1419,6 +1488,8 @@ function totals() { const tot = {}, subs = (R.data && R.data.subs) || {}; Object
 const plRow = (p, right, extra = '') => `<div class="pl${p.id === me ? ' me' : ''}${p.online === false ? ' off' : ''}"><div class="av" style="background:${avColor(p.id)}">${esc((p.name || '?')[0].toUpperCase())}</div><div class="nm">${esc(p.name || '?')}${p.id === R.data.host ? ` <span class="tg">${t('host')}</span>` : ''}</div>${extra}${right}</div>`;
 const ofN = (r) => (R.data.rounds ? `${t('color')} ${r + 1} ${t('of')} ${R.data.rounds}` : `${t('color')} ${r + 1}`);
 const roundSub = () => `${ofN(R.data.round)} · ${t('room')} ${R.code}`;
+const INTRO_MS = 4200;   // time between the host starting a round and pouring (3-2-1 for everybody at once)
+const startAt = (D) => (D.roundStart || 0) + INTRO_MS;
 let lastSheetKey = '';
 function sheetOnce(key, fn) { if (key === lastSheetKey && $('#sheet').classList.contains('open')) { fn(true); return; } lastSheetKey = key; fn(false); }
 
@@ -1429,7 +1500,7 @@ function onRoom() {
   setTop();
   if (D.phase === 'lobby') { if (G.target && G.phase !== 'swap') { G.target = null; G.result = null; G.phase = 'idle'; setChip(); updateUI(); $('#score').className = 'score'; } renderLobby(); }
   else if (D.phase === 'play') renderPlay();
-  else if (D.phase === 'result') renderResult();
+  else if (D.phase === 'result') { renderResult(); checkAdvance(); }
   else if (D.phase === 'end') renderEnd();
 }
 function renderLobby() {
@@ -1447,7 +1518,7 @@ function renderLobby() {
   $('#lShare').onclick = shareRoom; $('#lLeave').onclick = () => leaveRoom();
   document.querySelectorAll('#lRounds button').forEach((b) => b.onclick = () => R.ref.child('rounds').set(+b.dataset.n));
   document.querySelectorAll('#lTimer button').forEach((b) => b.onclick = () => R.ref.child('timer').set(+b.dataset.n));
-  if ($('#lStart')) $('#lStart').onclick = () => { if (isHost()) R.ref.update({ phase: 'play', round: 0, subs: null, roundStart: firebase.database.ServerValue.TIMESTAMP }); };
+  if ($('#lStart')) $('#lStart').onclick = () => { if (isHost()) R.ref.update({ phase: 'play', round: 0, subs: null, ready: null, roundStart: firebase.database.ServerValue.TIMESTAMP }); };
 }
 async function shareRoom() {
   const url = location.origin + location.pathname + '?sala=' + R.code;
@@ -1461,18 +1532,20 @@ function renderPlay() {
     G.roundKey = key; lastSheetKey = ''; [...G.held].forEach(release);
     const tg = targetFor(D.round);
     freshThen(() => {
-      newRound(tg, roundSub);
-      if (mine) { const lin = CS.mix(mine.amts); G.result = { s: mine.s, de: mine.de, hex: mine.hex, lin, lab: CS.lab(lin), amts: mine.amts }; G.amts = mine.amts.slice(); scene.setMixed(mine.amts); G.phase = 'result'; setChip(); updateUI(); afterOnline(); }
+      newRound(tg, roundSub, { at: startAt(D), label: ofN(D.round), count: true, online: true });
+      if (mine) { if (!mine.done) { G.subRound = D.round; markDone(); } G.phase = 'pour'; G.intro = null; const lin = CS.mix(mine.amts); G.result = { s: mine.s, de: mine.de, hex: mine.hex, lin, lab: CS.lab(lin), amts: mine.amts }; G.amts = mine.amts.slice(); scene.setMixed(mine.amts); G.phase = 'result'; setChip(); updateUI(); afterOnline(); }
     });
     return;
   }
   if (G.phase === 'result') afterOnline();
   if (isHost()) {
     const live = players().filter((p) => p.online !== false), subs = subsOf(D.round);
-    if (live.length && live.every((p) => subs[p.id])) setTimeout(() => { if (R.data && R.data.phase === 'play' && R.data.round === D.round) R.ref.child('phase').set('result'); }, 2500);
+    if (live.length && live.every((p) => subs[p.id] && subs[p.id].done)) setTimeout(() => { if (R.data && R.data.phase === 'play' && R.data.round === D.round) R.ref.child('phase').set('result'); }, 2500);
   }
 }
-function submitOnline(res) { const D = R.data; if (!D || D.phase !== 'play' || subsOf(D.round)[me]) return; R.ref.child('subs/' + D.round + '/' + me).set({ s: res.s, de: res.de, hex: res.hex, amts: res.amts, name: myName }); }
+function submitOnline(res, done) { const D = R.data; if (!D || D.phase !== 'play' || subsOf(D.round)[me]) return; G.subRound = D.round; R.ref.child('subs/' + D.round + '/' + me).set({ s: res.s, de: res.de, hex: res.hex, amts: res.amts, name: myName, done: !!done }); }
+// called after my own reveal: only now may the round results be shown (to everybody at the same time)
+function markDone() { const D = R.data; if (!D || G.subRound === undefined) return; R.ref.child('subs/' + G.subRound + '/' + me + '/done').set(true); }
 function afterOnline() {
   const D = R.data; if (!D || !G.result) return;
   if (D.phase === 'result') { renderResult(); return; }
@@ -1480,7 +1553,7 @@ function afterOnline() {
   const subs = subsOf(D.round), list = players().filter((p) => p.online !== false || subs[p.id]);
   const html = `${resultHead(ofN(D.round), G.result)}
     <div class="sh-k" style="margin-top:14px">${t('waitingOthers')}</div>
-    <div class="plist">${list.map((p) => plRow(p, subs[p.id] ? `<span class="tg ok">${t('done')}</span>` : `<span class="tg">${t('mixing')}</span>`)).join('')}</div>
+    <div class="plist">${list.map((p) => plRow(p, subs[p.id] && subs[p.id].done ? `<span class="tg ok">${t('done')}</span>` : `<span class="tg">${t('mixing')}</span>`)).join('')}</div>
     ${isHost() ? `<div class="btns one"><button class="btn ghost" id="oForce">${t('seeResults')}</button></div>` : ''}`;
   lastSheetKey = 'wait'; openSheet(html);
   if ($('#oForce')) $('#oForce').onclick = () => R.ref.child('phase').set('result');
@@ -1488,22 +1561,44 @@ function afterOnline() {
 function renderResult() {
   const D = R.data;
   if (G.roundKey !== D.seed + ':' + D.round) { G.roundKey = D.seed + ':' + D.round; const tg = targetFor(D.round); freshThen(() => { newRound(tg, roundSub); G.phase = 'result'; updateUI(); renderResult(); }); return; }
-  if (G.phase === 'pour' || G.phase === 'swap' || G.phase === 'locked') { [...G.held].forEach(release); G.phase = 'result'; updateUI(); }
+  if (G.phase === 'pour' || G.phase === 'swap' || G.phase === 'locked' || G.phase === 'intro') { [...G.held].forEach(release); G.phase = 'result'; G.intro = null; updateUI(); }
   if (G.phase === 'mixing' || G.phase === 'reveal') return;   // the reveal shows this when it's done
   const tg = G.target, subs = subsOf(D.round), ps = players(), tot = totals();
   const rows = ps.filter((p) => subs[p.id] || p.online !== false).map((p) => ({ p, v: subs[p.id] })).sort((a, b) => (b.v ? b.v.s : -1) - (a.v ? a.v.s : -1));
   const last = !!D.rounds && D.round + 1 >= D.rounds;
   const mineAll = []; const n0 = D.rounds ? 0 : Math.max(0, D.round - 5), n1 = D.rounds || D.round + 1; for (let i = n0; i < n1; i++) { const s = subsOf(i)[me]; mineAll.push(i <= D.round && s ? { t: targetFor(i).hex, hex: s.hex, s: s.s, label: t('color') + ' ' + (i + 1) } : null); }
+  const my = G.result || (subs[me] ? (() => { const lin = CS.mix(subs[me].amts || [0, 0, 0, 0, 0]); return { s: subs[me].s, de: subs[me].de, hex: subs[me].hex, lab: CS.lab(lin), amts: subs[me].amts || [0, 0, 0, 0, 0] }; })() : null);
+  const myLine = my ? `<div class="myres"><i style="background:${esc(my.hex)}"></i><div><div class="sh-k">${t('yourRes')} · ΔE ${(+my.de).toFixed(1)}</div><div class="myt">${esc(my.tip || tipFor(my))}</div></div><b>${my.s}</b></div>` : '';
+  const rd = (D.ready && D.ready[D.round]) || {}, live = ps.filter((p) => p.online !== false), nReady = live.filter((p) => rd[p.id]).length;
+  const readyTag = (p) => (rd[p.id] ? '<span class="tg ok">✓</span>' : '');
+  let btns;
+  if (!rd[me]) btns = `<div class="btns${isHost() && !D.rounds ? '' : ' one'}">${isHost() && !D.rounds ? `<button class="btn ghost" id="rEnd">${t('endGame')}</button>` : ''}<button class="btn acc" id="rReady">${last ? t('toEnd') : t('cont')}</button></div>`;
+  else btns = `<p class="fine" style="text-align:center">${t('waitReady')(nReady, live.length)}</p>${isHost() ? `<div class="btns${D.rounds ? ' one' : ''}">${D.rounds ? '' : `<button class="btn ghost" id="rEnd">${t('endGame')}</button>`}<button class="btn ghost" id="rSkip" ${Date.now() - (G.readyAt || 0) > 15000 ? '' : 'disabled'}>${t('skipWait')}</button></div>` : ''}`;
   openSheet(`<div class="sh-row" style="align-items:center"><div><div class="sh-k">${ofN(D.round)}</div><div style="font:600 22px/1.15 var(--serif)">${esc(CS.nameText(tg.name, lang))}</div></div><div style="width:46px;height:46px;border-radius:12px;background:${tg.hex};flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></div></div>
+    ${myLine}
     <div class="plist">${rows.map(({ p, v }) => plRow(p, v ? `<span class="sc">${v.s}</span>` : `<span class="mut">${t('notPlayed')}</span>`, v ? `<div class="sw" style="background:${esc(v.hex)}"></div>` : '')).join('')}</div>
     <div class="sh-line"><span>${t('recipe')}:</span> ${esc(recipeText(tg.amts))}</div>
     <div class="sh-k" style="margin-top:14px">${t('standings')}</div>
-    <div class="plist">${ps.filter((p) => tot[p.id] !== undefined || p.online !== false).sort((a, b) => (tot[b.id] || 0) - (tot[a.id] || 0)).map((p, i) => plRow(p, `<span class="sc">${tot[p.id] || 0}</span>`, `<span class="mut" style="width:18px">${i + 1}.</span>`)).join('')}</div>
+    <div class="plist">${ps.filter((p) => tot[p.id] !== undefined || p.online !== false).sort((a, b) => (tot[b.id] || 0) - (tot[a.id] || 0)).map((p, i) => plRow(p, `<span class="sc">${tot[p.id] || 0}</span>`, `<span class="mut" style="width:18px">${i + 1}.</span>${readyTag(p)}`)).join('')}</div>
     ${roundsGrid(mineAll)}
-    ${isHost() ? `<div class="btns${D.rounds ? ' one' : ''}">${D.rounds ? '' : `<button class="btn ghost" id="rEnd">${t('endGame')}</button>`}<button class="btn acc" id="rNext">${last ? t('toEnd') : t('nextColor')}</button></div>` : `<p class="fine" style="text-align:center">${t('waitNext')}</p>`}`);
-  if ($('#rEnd')) $('#rEnd').onclick = () => R.ref.child('phase').set('end');
+    ${btns}`);
   lastSheetKey = 'result';
-  if ($('#rNext')) $('#rNext').onclick = () => { snd.tick(0.5); if (last) R.ref.child('phase').set('end'); else R.ref.update({ phase: 'play', round: D.round + 1, roundStart: firebase.database.ServerValue.TIMESTAMP }); };
+  if ($('#rEnd')) $('#rEnd').onclick = () => R.ref.child('phase').set('end');
+  if ($('#rReady')) $('#rReady').onclick = () => { snd.tick(0.5); vib(8); G.readyAt = Date.now(); R.ref.child('ready/' + D.round + '/' + me).set(true); };
+  if ($('#rSkip')) { $('#rSkip').onclick = () => advanceRound(true); if ($('#rSkip').disabled) setTimeout(() => { if (R.data && R.data.phase === 'result' && lastSheetKey === 'result') renderResult(); }, 15200 - (Date.now() - (G.readyAt || 0))); }
+}
+// host: as soon as every connected player has pressed Continue, start the next round for everybody at once
+function checkAdvance() {
+  const D = R.data; if (!isHost() || !D || D.phase !== 'result') return;
+  const rd = (D.ready && D.ready[D.round]) || {}, live = players().filter((p) => p.online !== false);
+  if (live.length && live.every((p) => rd[p.id])) advanceRound();
+}
+function advanceRound() {
+  const D = R.data; if (!isHost() || !D || D.phase !== 'result' || R.advanced === D.seed + ':' + D.round) return;
+  R.advanced = D.seed + ':' + D.round;
+  const last = !!D.rounds && D.round + 1 >= D.rounds;
+  if (last) R.ref.child('phase').set('end');
+  else R.ref.update({ phase: 'play', round: D.round + 1, roundStart: firebase.database.ServerValue.TIMESTAMP });
 }
 let endShown = null;
 function renderEnd() {
@@ -1515,33 +1610,33 @@ function renderEnd() {
     <div class="plist">${ps.map((p, i) => plRow(p, `<span class="sc">${tot[p.id]}<small class="mut">/${max}</small></span>`, `<span class="mut" style="width:18px">${i + 1}.</span>`)).join('')}</div>
     <div class="btns${isHost() ? '' : ' one'}">${isHost() ? `<button class="btn acc" id="eAgain">${t('again')}</button>` : ''}<button class="btn ghost" id="eLeave">${t('leave')}</button></div>`);
   lastSheetKey = 'end';
-  if ($('#eAgain')) $('#eAgain').onclick = () => R.ref.update({ phase: 'lobby', round: 0, subs: null, seed: Math.random().toString(36).slice(2) });
+  if ($('#eAgain')) $('#eAgain').onclick = () => R.ref.update({ phase: 'lobby', round: 0, subs: null, ready: null, seed: Math.random().toString(36).slice(2) });
   $('#eLeave').onclick = () => leaveRoom();
   if (endShown !== D.seed) { endShown = D.seed; if (ps.length > 1 && ps.some((p) => p.id === me)) { online.games++; if (ps[0].id === me) online.wins++; LS.set('online', online); } snd.reveal(100); if (ps[0] && ps[0].id === me) burst(innerWidth / 2, innerHeight * 0.4, ['#c8553a', '#f2d21a', '#1665b8', '#2f8f5b', '#d9ae55'], 90, 1.2); }
 }
 
 /* ---------- countdown (online, optional) ---------- */
 let lastSec = -1;
-function timeLeft() { const D = R.data; if (G.mode !== 'online' || !D || D.phase !== 'play' || !D.timer || !D.roundStart) return null; return D.timer - (Date.now() + (R.offset || 0) - D.roundStart) / 1000; }
+function timeLeft() { const D = R.data; if (G.mode !== 'online' || !D || D.phase !== 'play' || !D.timer || !D.roundStart) return null; return D.timer - (Date.now() + (R.offset || 0) - startAt(D)) / 1000; }
 function timerTick() {
   const el = $('#timer'), left = timeLeft();
   if (left === null) { el.classList.remove('show'); return; }
   const D = R.data, mine = subsOf(D.round)[me], active = !mine && (G.phase === 'pour' || G.phase === 'locked');
-  el.classList.toggle('show', active || left > 0 && G.phase === 'pour');
+  el.classList.toggle('show', (active || left > 0 && G.phase === 'pour') && G.phase !== 'intro');
   const s = Math.max(0, Math.ceil(left)); el.querySelector('b').textContent = s; el.style.setProperty('--k', Math.max(0, Math.min(1, left / D.timer)).toFixed(3));
   el.classList.toggle('low', left <= 10);
   if (active && s !== lastSec && s <= 10 && s > 0) { snd.tone(s <= 3 ? 1320 : 990, 0.05, 0.05, 'sine', s <= 3 ? 1320 : 990); if (s <= 3) vib(10); }
   lastSec = s;
   if (left <= 0 && G.phase === 'pour' && !mine) timeUp();
   // host: don't wait forever for players who never mix
-  if (isHost() && left < -6 && D.phase === 'play' && R.forced !== D.seed + D.round) { R.forced = D.seed + D.round; R.ref.child('phase').set('result'); }
+  if (isHost() && left < -16 && D.phase === 'play' && R.forced !== D.seed + D.round) { R.forced = D.seed + D.round; R.ref.child('phase').set('result'); }
 }
 async function timeUp() {
   G.phase = 'locked'; [...G.held].forEach(release); updateUI(); toast(t('timeUp')); vib([30, 60, 30]);
   const t0 = performance.now(); while (scene.busy() && performance.now() - t0 < 2500) await sleep(100);
   if (total() > 0) { doMix(true); return; }
   const res = { s: 0, de: 99, hex: '#d8d2c8', lin: [0.68, 0.64, 0.58], lab: CS.lab([0.68, 0.64, 0.58]), amts: [0, 0, 0, 0, 0], tip: t('noPaint') };
-  submitOnline(res); G.result = res; G.phase = 'result'; setChip(); updateUI(); afterOnline();
+  submitOnline(res, true); G.result = res; G.phase = 'result'; setChip(); updateUI(); afterOnline();
 }
 
 /* ---------- install as an app ---------- */
@@ -1572,7 +1667,7 @@ function frame(now) {
     if (scene.ok) { scene.update(dt); scene.render(); }
     fxStep(dt);
     if (G.phase === 'pour') { const r = total() > 0 && !scene.busy(); if ($('#bMix').disabled === r) updateUI(); }
-    timerTick();
+    timerTick(); introTick();
     // drop resolution on slow phones
     if (raw < 0.25) avg = avg * 0.95 + dt * 1000 * 0.05;
     // only if it is really struggling (under ~25 fps for 4 s) give up some supersampling; come back when smooth again
@@ -1582,6 +1677,16 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 renderPots(); applyLang(); goHome();
+// opening intro: paint drops fall into a swirl, the name appears, then the camera swoops in on the tin
+(function splash() {
+  const s = $('#splash'); if (!s) return;
+  $('#splTag').textContent = t('tagline'); $('#splSkip').textContent = t('tapSkip');
+  scene.introK = 1;
+  let gone = false;
+  const go = () => { if (gone) return; gone = true; s.classList.add('out'); scene.introGo = true; snd.whoosh(true); setTimeout(() => s.remove(), 700); };
+  s.addEventListener('pointerdown', () => { snd.ensure(); go(); });
+  setTimeout(go, 2900);
+})();
 requestAnimationFrame(frame);
 const q = new URLSearchParams(location.search).get('sala');
 if (q && myName && cfg()) joinRoom(q);
