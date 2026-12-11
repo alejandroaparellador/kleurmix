@@ -207,6 +207,76 @@ textarea.inp{height:130px;padding:12px;font:13px/1.4 ui-monospace,monospace}
   .sh-big{font-size:40px}.btn{height:44px}.inp{height:44px}
   .score{top:50%}.num{font-size:56px}
 }
+/* level pill, banners, XP, combo, reactions, medals */
+.mleft{display:flex;align-items:center;gap:6px;min-width:0;flex:none}
+.modetag,.lvlpill{white-space:nowrap}
+.moderow{gap:8px}
+#modeRight{min-width:0;overflow:hidden;display:flex;justify-content:flex-end}
+.dots{gap:4px}.dots .dot{width:11px;height:11px;flex:none}
+.lvlpill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 7px;border-radius:999px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:700;color:var(--ink2)}
+.lvlpill i{width:17px;height:17px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--k,0)*360deg),rgba(28,26,23,.12) 0);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+.banner{position:fixed;left:50%;top:calc(var(--sat) + 70px);z-index:15;display:flex;align-items:center;gap:12px;width:max-content;min-width:min(300px,calc(100vw - 28px));max-width:calc(100vw - 28px);padding:12px 20px 12px 14px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1.5px rgba(185,138,46,.6),0 16px 40px rgba(120,86,20,.25);opacity:0;pointer-events:none;transform:translate(-50%,-18px) scale(.86);transition:opacity .35s,transform .6s cubic-bezier(.25,1.6,.45,1)}
+.banner.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.banner .bi{font-size:32px;filter:drop-shadow(0 3px 6px rgba(185,138,46,.4))}
+.banner .bt{font:italic 600 20px/1.1 var(--serif);color:#8a6418}.banner .bs{font-size:12.5px;color:var(--mut);margin-top:3px}
+.xpf{position:fixed;z-index:9;transform:translateX(-50%);font:700 18px/1 var(--sans);color:var(--gold);text-shadow:0 2px 8px rgba(255,255,255,.9);pointer-events:none;animation:xpup 1.7s ease-out forwards}
+@keyframes xpup{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-60px)}}
+.combo{position:fixed;z-index:9;transform:translate(-50%,-100%);font:italic 700 30px/1 var(--serif);color:var(--acc);text-shadow:0 3px 0 #fff,0 6px 18px rgba(200,85,58,.4);pointer-events:none;animation:cbop 1.9s cubic-bezier(.3,1.6,.4,1) forwards;white-space:nowrap}
+@keyframes cbop{0%{opacity:0;transform:translate(-50%,-60%) scale(.4) rotate(-8deg)}20%{opacity:1;transform:translate(-50%,-110%) scale(1.15) rotate(3deg)}80%{opacity:1;transform:translate(-50%,-120%) scale(1)}100%{opacity:0;transform:translate(-50%,-150%)}}
+.reacts{display:flex;justify-content:space-between;gap:6px;margin:12px 0 4px}
+.reacts button{flex:1;height:42px;border-radius:14px;background:rgba(28,26,23,.05);font-size:22px;transition:transform .12s}
+.reacts button:active{transform:scale(.85)}
+.floatemo{position:fixed;bottom:18vh;z-index:16;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:fe 2.6s ease-out forwards}
+.floatemo span{font-size:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+.floatemo small{margin-top:2px;font-size:11px;font-weight:700;color:#fff;padding:2px 7px;border-radius:999px}
+@keyframes fe{0%{opacity:0;transform:translateY(30px) scale(.4)}12%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translate(var(--dx),-52vh) scale(.9)}}
+.pl .rcp{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.pl .rcp span{display:inline-flex;align-items:center;gap:3px}
+.pl .rcp i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.tg.bolt{background:#fff1c9;color:#8a6418}
+.xpbar{height:10px;border-radius:999px;background:rgba(28,26,23,.08);overflow:hidden}.xpbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9993d,#f1d48a)}
+.medals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.md{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:rgba(185,138,46,.1);box-shadow:inset 0 0 0 1px rgba(185,138,46,.3)}
+.md span{font-size:26px}.md small{font-size:10.5px;line-height:1.15;text-align:center;color:var(--ink2);font-weight:600}
+.md.lock{background:rgba(28,26,23,.04);box-shadow:none}.md.lock span{filter:grayscale(1);opacity:.3}.md.lock small{color:var(--mut);font-weight:500}
+.mcard.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+/* memory mode: the target hides */
+.chip .half.t{transition:background .5s}
+.chip.memhide .half.t{background:repeating-linear-gradient(135deg,#d9d3c9 0 10px,#e6e0d6 10px 20px)!important}
+.chip.memhide .half.t::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:italic 600 52px var(--serif);color:rgba(28,26,23,.35)}
+.chip.memhide .tag{color:var(--ink2)!important}
+.levelw.drops span{font-size:13px}
+/* Reto: colour picker */
+.pk-prev{display:flex;gap:10px;align-items:stretch}
+.pk-sw{flex:1;height:78px;border-radius:16px;display:flex;align-items:flex-end;padding:8px 12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 -10px 20px rgba(0,0,0,.08)}
+.pk-sw span{font:italic 600 17px/1.1 var(--serif)}
+.pk-best{flex:1.15;display:flex;gap:8px;align-items:center;padding:8px;border-radius:16px;background:rgba(28,26,23,.04)}
+.pk-best i{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:inset 0 -5px 10px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.15)}
+.pk-best small{display:block;font-size:11px;color:var(--mut)}.pk-best b{display:block;font-size:12.5px;line-height:1.25;font-weight:600;color:var(--ink2)}
+.pk-sv{display:block;width:100%;height:170px;border-radius:16px;margin-top:12px;touch-action:none;cursor:crosshair}
+.pk-hue{display:block;width:100%;height:28px;border-radius:14px;margin-top:10px;touch-action:none;cursor:pointer}
+.pk-quick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:10px}
+.pk-quick button{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pickwait{padding:8px 0 4px}.pw-dots{display:flex;justify-content:center;gap:8px;margin:4px 0 14px}
+.pw-dots i{width:14px;height:14px;border-radius:50%;animation:pwd 1.2s ease-in-out infinite}
+.pw-dots i:nth-child(1){background:#dc3a34}.pw-dots i:nth-child(2){background:#f6d012;animation-delay:.15s}.pw-dots i:nth-child(3){background:#1666c0;animation-delay:.3s}
+@keyframes pwd{50%{transform:translateY(-10px)}}
+
+/* start screen: big play button over the live scene */
+.playbar{position:fixed;left:50%;bottom:calc(var(--sab) + 30px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.4,1)}
+.playbar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition-delay:.15s}
+.playbtn{position:relative;height:66px;padding:0 42px 0 34px;border-radius:999px;background:var(--ink);color:#faf7f1;font:600 21px/1 var(--sans);letter-spacing:.01em;display:flex;align-items:center;gap:12px;box-shadow:0 18px 36px -16px rgba(20,16,10,.75),inset 0 1px 0 rgba(255,255,255,.14)}
+.playbtn svg{width:24px;height:24px;fill:currentColor}
+.playbtn::before{content:"";position:absolute;inset:-6px;border-radius:999px;box-shadow:0 0 0 2px rgba(28,26,23,.35);animation:pbpulse 1.8s ease-out infinite}
+@keyframes pbpulse{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.15)}}
+.playbtn:active{transform:scale(.96)}
+.pblink{font-size:14px;color:var(--ink2);padding:8px 14px;border-radius:999px;background:var(--paper2);box-shadow:inset 0 0 0 1px var(--line)}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;background:rgba(28,26,23,.05);text-align:left;transition:transform .15s}
+.mcard:active{transform:scale(.98)}
+.mcard .mi{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px -6px rgba(50,35,20,.4);flex:none}
+.mcard b{display:block;font:600 19px/1.15 var(--serif)}.mcard small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.mcard>span:nth-child(2){flex:1}.mcard .ar{font-size:26px;color:var(--mut)}
+@media (min-width:900px) and (min-aspect-ratio:5/4){.playbar{left:max(218px,calc(50% - 372px))}}
 /* round intro */
 .rintro{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;pointer-events:none;background:rgba(40,32,24,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .rintro.show{display:flex;pointer-events:auto;animation:rfade .35s ease both}
@@ -254,7 +324,7 @@ textarea.inp{height:130px;padding:12px;font:13px/1.4 ui-monospace,monospace}
       <button class="ib" id="bHome" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>
     </nav>
   </header>
-  <div class="moderow"><span class="modetag" id="modeTag">Kleurmix</span><span id="modeRight"></span></div>
+  <div class="moderow"><span class="mleft"><span class="modetag" id="modeTag">Kleurmix</span><span class="lvlpill" id="lvlPill"></span></span><span id="modeRight"></span></div>
   <section class="chip hide" id="chip">
     <div class="field"><div class="half t" id="fT"><span class="tag" id="tagT"></span></div><div class="half y" id="fY"><span class="tag" id="tagY"></span></div></div>
     <div class="meta"><div><div class="name" id="tName">—</div><div class="sub" id="tSub"></div></div><div class="code" id="tCode"></div></div>
@@ -278,6 +348,8 @@ textarea.inp{height:130px;padding:12px;font:13px/1.4 ui-monospace,monospace}
 <div class="fly" id="fly"></div>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
+<div class="playbar" id="playbar"></div>
+<div class="banner" id="banner"></div>
 <div class="rintro" id="rintro"></div>
 <div class="splash" id="splash">
   <div class="spl-pot"><i class="d1"></i><i class="d2"></i><i class="d3"></i><div class="spl-sw"></div></div>
@@ -389,7 +461,24 @@ const CS = (() => {
   function rng(seed) { let s = hashS(String(seed)); return () => { s = (s + 0x9E3779B9) >>> 0; let z = s; z = Math.imul(z ^ (z >>> 16), 0x85ebca6b); z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35); z ^= z >>> 16; return (z >>> 0) / 4294967296; }; }
 
   // targets are always made from a whole-drop recipe, so a perfect match is possible
-  function candidate(r) {
+  // 'max' (drops mode): small whole-drop recipes that fit in max drops
+  function candidateSmall(r, max) {
+    for (let k = 0; k < 120; k++) {
+      const a = [0, 0, 0, 0, 0];
+      const n = r() < 0.45 ? 1 : r() < 0.85 ? 2 : 3;
+      const order = [0, 1, 2]; for (let i = 2; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      for (let i = 0; i < n; i++) a[order[i]] = 1 + Math.floor(r() * (i === 0 ? 4 : 3));
+      if (r() < 0.6) a[3] = Math.floor(r() * 7);
+      if (r() < 0.2) a[4] = 1;
+      if (a.filter((v) => v > 0).length < 2 || a.reduce((x, y) => x + y, 0) > max) continue;
+      const lin = mix(a), L = lab(lin);
+      if (L[0] < 20 || L[0] > 93) continue;
+      return { amts: a, lin, lab: L };
+    }
+    return null;
+  }
+  function candidate(r, max) {
+    if (max) return candidateSmall(r, max);
     for (let k = 0; k < 80; k++) {
       const a = [0, 0, 0, 0, 0];
       const n = r() < 0.4 ? 1 : r() < 0.8 ? 2 : 3;
@@ -405,11 +494,11 @@ const CS = (() => {
     return null;
   }
   // aim at a random hue so every colour family turns up as often as the others
-  function target(seed) {
-    const r = rng('km:' + seed), want = r() * 360, grey = r() < 0.07;
+  function target(seed, max) {
+    const r = rng('km:' + seed + (max ? ':d' + max : '')), want = r() * 360, grey = r() < 0.07;
     let best = null, bd = 1e9;
     for (let k = 0; k < 40; k++) {
-      const c = candidate(r); if (!c) continue;
+      const c = candidate(r, max); if (!c) continue;
       const C = Math.hypot(c.lab[1], c.lab[2]); let h = Math.atan2(c.lab[2], c.lab[1]) * 180 / Math.PI; if (h < 0) h += 360;
       let d = Math.abs(h - want); d = Math.min(d, 360 - d);
       if (grey) d = C; else if (C < 12) d += 90;
@@ -454,7 +543,48 @@ const CS = (() => {
     if (!out.length) return es ? '¡Prácticamente idéntico!' : 'Bijna niet te onderscheiden!';
     const s = out.slice(0, 2).join(', '); return s[0].toUpperCase() + s.slice(1);
   }
-  return { mix, mixInto, hex, lab, de00, score, target, nameText, hint, rgb8 };
+  // ---- challenge mode helpers ----
+  const ungam = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  const fromHex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => ungam(v / 255)); };
+  // the closest colour the five paints can make (whole drops), found by a small local search;
+  // used so that any picked colour can still be "nailed": the best possible mix counts as 100
+  function bestMix(tlab, effort = 1) {
+    const f = (a) => de00(lab(mix(a)), tlab);
+    const starts = [];
+    for (let m = 1; m < 8; m++) for (const w of [0, 0.35, 0.7]) for (const k of [0, 0.02]) {
+      const a = [m & 1 ? 1 : 0, m & 2 ? 1 : 0, m & 4 ? 1 : 0, 0, 0]; const c = a.reduce((x, y) => x + y, 0);
+      for (let i = 0; i < 3; i++) a[i] = a[i] / c * (1 - w - k); a[3] = w; a[4] = k; starts.push(a);
+    }
+    starts.push([0, 0, 0, 1, 0], [0, 0, 0, 0.97, 0.03]);
+    // quick pass: keep only the most promising starts
+    const ranked = starts.map((a) => ({ a, d: f(a) })).sort((x, y) => x.d - y.d).slice(0, effort >= 1 ? 8 : 3);
+    let best = null;
+    for (const s of ranked) {
+      let a = s.a.slice(), d = s.d, step = 0.12;
+      while (step > 0.0008) {
+        let imp = false;
+        for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {       // move a little paint from j to i
+          if (i === j || a[j] < step * 0.999) continue;
+          const b = a.slice(); b[i] += step; b[j] -= step; const db = f(b);
+          if (db < d - 1e-4) { a = b; d = db; imp = true; }
+        }
+        if (!imp) step /= 2;
+      }
+      if (!best || d < best.d) best = { a, d };
+    }
+    // turn the proportions into whole drops the player can pour (max 80 drops)
+    let bi = null;
+    for (let N = 3; N <= 80; N++) {
+      const ints = best.a.map((v) => Math.round(v * N)); if (!ints.some((v) => v > 0)) continue;
+      const d = f(ints); if (!bi || d < bi.d - 0.05) bi = { amts: ints, d };
+    }
+    // a short recipe to show and store: the fewest drops that stay within 1 ΔE of the best
+    let sm = bi;
+    for (let N = 2; N <= 80; N++) { const ints = best.a.map((v) => Math.round(v * N)); if (!ints.some((v) => v > 0)) continue; const d = f(ints); if (d <= bi.d + 1) { sm = { amts: ints, d }; break; } }
+    return { amts: sm.amts, de: bi.d, cont: best.d, exact: bi.amts };
+  }
+  const named = (L, seed) => nameOf(L, rng('name:' + seed));
+  return { mix, mixInto, hex, lab, de00, score, target, nameText, hint, rgb8, fromHex, bestMix, named };
 })();
 
 /* ================= paint puddle simulation (CPU height field) =================
@@ -1069,6 +1199,13 @@ const T = {
     settings: 'Ajustes', sound: 'Sonido', soundSub: 'Chorros, remover y campanas', haptics: 'Vibración', hapticsSub: 'Pequeños toques al echar pintura (Android)', stats: 'Estadísticas',
     stSolo: 'Mezclas solo', stAvg: 'Media', stBest: 'Mejor', stStreak: 'Mejor racha', stGames: 'Partidas online', stWins: 'Ganadas', reset: 'Borrar estadísticas', resetSure: 'Toca otra vez para borrarlo todo', resetDone: 'Estadísticas borradas', close: 'Cerrar',
     format: 'Partida', bestOf: (n) => `Mejor de ${n}`, unlimited: 'Ilimitado', time: 'Tiempo por color', noTime: 'Sin tiempo', secs: (n) => `${n} s`,
+    modeReto: 'Reto', retoHint: (n) => n ? `Cada jugador reta ${n} veces y mezcla los retos de los demás` : 'Los jugadores se turnan para retar hasta que el anfitrión termine', retoNeed2: 'El modo Reto necesita al menos 2 jugadores',
+    yourChallenge: 'Tu reto', pickFor: (names) => `Elige un color para ${names}`, picking: (n) => `🎯 ${n} está eligiendo un color…`, pickingSub: 'En cuanto lo tenga, empieza la cuenta atrás', challengeBy: (n) => `Reto de ${n}`,
+    closest: 'Lo más cercano que se puede mezclar', canNail: '✓ Se puede clavar con las 5 pinturas', cantNail: (d) => `No sale exacto (ΔE ${d}): esa mezcla contará como 100`, challengeGo: '🎯 Retar', random: 'Al azar', challenger: 'retador', waitMix: 'Esperando a que mezclen tu color…', bestRecipe: 'Mejor mezcla posible',
+    modeNormal: 'Normal', modeNormalSub: 'El color siempre a la vista', modeMemory: 'Memoria', modeMemorySub: 'El color se esconde a los 5 segundos', modeDrops: 'Gotas contadas', modeDropsSub: 'Solo tienes 12 gotas para clavarlo', chooseMode: 'Elige modo',
+    memorize: 'Memoriza…', hiddenC: '¿Lo recuerdas?', noDrops: '¡No te quedan gotas!', gameModeL: 'Modo de juego', speedBonus: 'Bonus de velocidad', speedBonusSub: '+5 puntos al primero que mezcle con 80 o más', yes: 'Sí', no: 'No',
+    level: 'Nivel', levelUp: (n) => `¡Nivel ${n}!`, levelUpSub: 'Sigue mezclando para subir más', medals: 'Medallas', medalNew: '¡Medalla nueva!', music: 'Música', musicSub: 'Melodía suave; se acelera al final del tiempo', combo: (n) => `¡Combo x${n}!`, perfect: '¡PERFECTO!', fastest: 'el más rápido', locked: 'Por conseguir',
+    play: 'Jugar', onePlayer: '1 jugador', onePlayerSub: 'Colores sin fin, a tu ritmo', multi: 'Multijugador', multiSub: 'Hasta 10 amigos, cada uno en su móvil', menu: 'Menú',
     cont: 'Continuar', waitReady: (n, m) => `Esperando a los demás · ${n}/${m} listos`, skipWait: 'Seguir sin esperar', goShout: '¡A mezclar!', newColor: 'Nuevo color', yourRes: 'Tu mezcla', tapSkip: 'toca para empezar',
     install: 'Instalar app', installIos: 'Para instalarla: pulsa Compartir ⎋ y luego «Añadir a pantalla de inicio».', installAndroid: 'Para instalarla: menú ⋮ del navegador → «Instalar aplicación» o «Añadir a pantalla de inicio».', installed: '¡Instalada!',
     endGame: 'Terminar partida', roomFull: 'La sala está llena (máx. 10)', maxP: 'máx. 10', timeUp: '¡Se acabó el tiempo!', noPaint: 'No echaste pintura', played: 'colores jugados' },
@@ -1088,6 +1225,13 @@ const T = {
     settings: 'Instellingen', sound: 'Geluid', soundSub: 'Gieten, roeren en belletjes', haptics: 'Trillen', hapticsSub: 'Kleine tikjes bij het gieten (Android)', stats: 'Statistieken',
     stSolo: 'Mengsels alleen', stAvg: 'Gemiddeld', stBest: 'Beste', stStreak: 'Beste reeks', stGames: 'Online spellen', stWins: 'Gewonnen', reset: 'Statistieken wissen', resetSure: 'Tik nog eens om alles te wissen', resetDone: 'Statistieken gewist', close: 'Sluiten',
     format: 'Spel', bestOf: (n) => `Beste van ${n}`, unlimited: 'Onbeperkt', time: 'Tijd per kleur', noTime: 'Geen tijd', secs: (n) => `${n} s`,
+    modeReto: 'Uitdaging', retoHint: (n) => n ? `Iedereen daagt ${n} keer uit en mengt de uitdagingen van de anderen` : 'Spelers dagen om de beurt uit tot de host stopt', retoNeed2: 'Uitdaging heeft minstens 2 spelers nodig',
+    yourChallenge: 'Jouw uitdaging', pickFor: (names) => `Kies een kleur voor ${names}`, picking: (n) => `🎯 ${n} kiest een kleur…`, pickingSub: 'Zodra die er is, begint het aftellen', challengeBy: (n) => `Uitdaging van ${n}`,
+    closest: 'Het dichtstbijzijnde mengsel', canNail: '✓ Precies te maken met de 5 verven', cantNail: (d) => `Niet precies te maken (ΔE ${d}): dat mengsel telt als 100`, challengeGo: '🎯 Uitdagen', random: 'Willekeurig', challenger: 'uitdager', waitMix: 'Wachten tot ze jouw kleur mengen…', bestRecipe: 'Beste mogelijke mengsel',
+    modeNormal: 'Normaal', modeNormalSub: 'De kleur blijft in beeld', modeMemory: 'Geheugen', modeMemorySub: 'De kleur verdwijnt na 5 seconden', modeDrops: 'Druppels tellen', modeDropsSub: 'Je hebt maar 12 druppels', chooseMode: 'Kies een modus',
+    memorize: 'Onthoud…', hiddenC: 'Weet je het nog?', noDrops: 'Geen druppels meer!', gameModeL: 'Spelmodus', speedBonus: 'Snelheidsbonus', speedBonusSub: '+5 punten voor wie als eerste mengt met 80 of meer', yes: 'Ja', no: 'Nee',
+    level: 'Niveau', levelUp: (n) => `Niveau ${n}!`, levelUpSub: 'Blijf mengen om verder te stijgen', medals: 'Medailles', medalNew: 'Nieuwe medaille!', music: 'Muziek', musicSub: 'Rustige melodie; versnelt als de tijd bijna om is', combo: (n) => `Combo x${n}!`, perfect: 'PERFECT!', fastest: 'de snelste', locked: 'Nog te halen',
+    play: 'Spelen', onePlayer: '1 speler', onePlayerSub: 'Eindeloos kleuren, in je eigen tempo', multi: 'Multiplayer', multiSub: 'Tot 10 vrienden, ieder op zijn eigen telefoon', menu: 'Menu',
     cont: 'Doorgaan', waitReady: (n, m) => `Wachten op de anderen · ${n}/${m} klaar`, skipWait: 'Verder zonder wachten', goShout: 'Mengen maar!', newColor: 'Nieuwe kleur', yourRes: 'Jouw mengsel', tapSkip: 'tik om te beginnen',
     install: 'App installeren', installIos: 'Installeren: tik op Delen ⎋ en dan «Zet op beginscherm».', installAndroid: 'Installeren: browsermenu ⋮ → «App installeren» of «Toevoegen aan startscherm».', installed: 'Geïnstalleerd!',
     endGame: 'Spel beëindigen', roomFull: 'De kamer is vol (max. 10)', maxP: 'max. 10', timeUp: 'De tijd is om!', noPaint: 'Je hebt geen verf gegoten', played: 'kleuren gespeeld' },
@@ -1105,6 +1249,72 @@ let toT; function toast(s) { const el = $('#toast'); el.textContent = s; el.clas
 let hapOn = LS.get('haptics', true);
 const vib = (p) => { if (!hapOn) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 const online = Object.assign({ games: 0, wins: 0 }, LS.get('online', {}));
+const prog = Object.assign({ xp: 0, medals: {}, combo: 0, mixes: 0 }, LS.get('prog', {}));
+const MEDALS = [
+  ['first', '🎨', 'Primera mezcla', 'Haz tu primera mezcla', 'Eerste mengsel', 'Maak je eerste mengsel'],
+  ['s90', '👁️', 'Ojo fino', 'Saca 90 o más', 'Scherp oog', 'Haal 90 of meer'],
+  ['s100', '💯', '¡Clavado!', 'Saca un 100', 'Raak!', 'Haal een 100'],
+  ['streak5', '🔥', 'En racha', '5 seguidas de 80+ en solo', 'Op dreef', '5 keer op rij 80+ (alleen)'],
+  ['streak10', '🚀', 'Imparable', '10 seguidas de 80+ en solo', 'Niet te stoppen', '10 keer op rij 80+ (alleen)'],
+  ['combo3', '🌈', 'Combo x3', 'Tres 90+ seguidos', 'Combo x3', 'Drie keer 90+ op rij'],
+  ['memory', '🐘', 'Memoria de elefante', '90+ en modo Memoria', 'Olifantengeheugen', '90+ in Geheugen'],
+  ['drops', '💧', 'Ahorrador', '90+ en Gotas contadas', 'Zuinig', '90+ in Druppels tellen'],
+  ['grey', '🩶', 'Maestro del gris', '90+ con un color gris', 'Meester van grijs', '90+ op een grijze kleur'],
+  ['dark', '🌙', 'Rey de la noche', '90+ con un color muy oscuro', 'Koning van de nacht', '90+ op een heel donkere kleur'],
+  ['reto', '🎯', 'Retador', 'Lanza un reto', 'Uitdager', 'Daag iemand uit'],
+  ['host', '🏠', 'Anfitrión', 'Crea una sala', 'Gastheer', 'Maak een kamer'],
+  ['win', '🏆', 'Campeón', 'Gana una partida online', 'Kampioen', 'Win een online spel'],
+  ['speedy', '⚡', 'Rayo', 'Gana el bonus de velocidad', 'Bliksem', 'Win de snelheidsbonus'],
+  ['mix50', '🖌️', 'Pintor', '50 mezclas', 'Schilder', '50 mengsels'],
+  ['mix200', '👑', 'Maestro pintor', '200 mezclas', 'Meesterschilder', '200 mengsels'],
+  ['lvl5', '⭐', 'Nivel 5', 'Llega al nivel 5', 'Niveau 5', 'Bereik niveau 5'],
+  ['lvl10', '🌟', 'Nivel 10', 'Llega al nivel 10', 'Niveau 10', 'Bereik niveau 10'],
+];
+const levelOf = (xp) => Math.floor((1 + Math.sqrt(1 + 8 * xp / 250)) / 2);
+const xpFor = (L) => 250 * L * (L - 1) / 2;
+const saveProg = () => LS.set('prog', prog);
+const bannerQ = []; let bannerBusy = false;
+function banner(icon, title, sub) { bannerQ.push([icon, title, sub]); if (!bannerBusy) nextBanner(); }
+function nextBanner() {
+  const b = bannerQ.shift(), el = $('#banner'); if (!b) { bannerBusy = false; return; } bannerBusy = true;
+  el.innerHTML = `<span class="bi">${b[0]}</span><div><div class="bt">${esc(b[1])}</div><div class="bs">${esc(b[2])}</div></div>`;
+  el.classList.add('show'); [0, 4, 7, 12, 16].forEach((k, i) => setTimeout(() => snd.bell(880 * Math.pow(2, k / 12), 0.9, 0.045), 80 * i)); vib([18, 40, 18, 40, 30]);
+  const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, ['#d9ae55', '#f1d48a', '#b98a2e', '#fff2c9'], 26, 0.7);
+  setTimeout(() => { el.classList.remove('show'); setTimeout(nextBanner, 450); }, 2600);
+}
+function award(id) {
+  if (prog.medals[id]) return; prog.medals[id] = Date.now(); saveProg();
+  const m = MEDALS.find((x) => x[0] === id); if (!m) return;
+  banner(m[1], t('medalNew') + ' ' + (lang === 'es' ? m[2] : m[4]), lang === 'es' ? m[3] : m[5]);
+}
+function gainXP(n, anchor) {
+  if (n <= 0) return; const before = levelOf(prog.xp); prog.xp += n; saveProg(); setLevelPill();
+  if (anchor) { const f = document.createElement('div'); f.className = 'xpf'; f.textContent = '+' + n + ' XP'; f.style.left = anchor.x + 'px'; f.style.top = anchor.y + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 1700); }
+  const after = levelOf(prog.xp);
+  if (after > before) { banner('⭐', t('levelUp')(after), t('levelUpSub')); if (after >= 5) award('lvl5'); if (after >= 10) award('lvl10'); }
+}
+function setLevelPill() { const el = $('#lvlPill'); if (!el) return; const L = levelOf(prog.xp), k = (prog.xp - xpFor(L)) / (xpFor(L + 1) - xpFor(L)); el.innerHTML = `<i style="--k:${k.toFixed(3)}"></i>${lang === 'es' ? 'Nv' : 'Niv'}. ${L}`; }
+// everything that happens after a mix is scored: combo, XP, medals, perfect splash
+function rewards(res, sc) {
+  prog.mixes++; award('first'); if (prog.mixes >= 50) award('mix50'); if (prog.mixes >= 200) award('mix200');
+  if (res.s >= 90) { prog.combo++; award('s90'); } else prog.combo = 0;
+  if (res.s === 100) award('s100');
+  if (prog.combo >= 3) award('combo3');
+  const tl = G.target.lab, C = Math.hypot(tl[1], tl[2]);
+  if (res.s >= 90 && G.gm === 'memory') award('memory');
+  if (res.s >= 90 && G.gm === 'drops') award('drops');
+  if (res.s >= 90 && C < 10) award('grey');
+  if (res.s >= 90 && tl[0] < 35) award('dark');
+  saveProg();
+  const r = sc.getBoundingClientRect();
+  const comboXP = prog.combo >= 2 ? 10 * (prog.combo - 1) : 0;
+  gainXP(res.s + comboXP + (G.gm !== 'normal' ? 10 : 0), { x: r.left + r.width / 2, y: r.bottom + 4 });
+  if (prog.combo >= 2) {
+    const c = document.createElement('div'); c.className = 'combo'; c.textContent = t('combo')(prog.combo); c.style.left = (r.left + r.width / 2) + 'px'; c.style.top = (r.top - 8) + 'px'; document.body.appendChild(c); setTimeout(() => c.remove(), 1900);
+    [0, 4, 7, 12].slice(0, Math.min(4, prog.combo + 1)).forEach((k, i) => setTimeout(() => snd.tone(660 * Math.pow(2, (k + prog.combo) / 12), 0.12, 0.06, 'triangle'), i * 70));
+  }
+  if (res.s === 100) paintSplash([res.hex, G.target.hex, ...PIGHEX.slice(0, 3)]);
+}
 
 /* ---------- sound (all synthesised) ---------- */
 const snd = {
@@ -1125,13 +1335,63 @@ const snd = {
   reveal(s) { const N = (k) => 587.3 * Math.pow(2, k / 12), arp = s === 100 ? [0, 4, 7, 12, 16, 19, 24] : s >= 90 ? [0, 4, 7, 12, 16] : s >= 75 ? [0, 4, 7, 12] : s >= 50 ? [0, 7, 12] : [7, 0]; arp.forEach((k, i) => setTimeout(() => this.bell(N(k), 1.1, 0.05), i * 70)); },
   slide() { this.hiss(0.6, 0.05, 900, 300, 2); }, land() { this.bell(1318, 0.25, 0.03); this.tone(160, 0.08, 0.1, 'sine', 110); },
 };
-['pointerdown', 'touchend', 'keydown'].forEach((e) => document.addEventListener(e, () => snd.ensure(), { capture: true, passive: true }));
+const music = {
+  on: LS.get('music', true), playing: false, step: 0, next: 0, iv: null, tempo: 1,
+  start() {
+    if (this.playing || !this.on || !snd.on || !snd.ctx || snd.ctx.state !== 'running') return;
+    const c = snd.ctx; if (!this.g) { this.g = c.createGain(); this.g.gain.value = 0; this.g.connect(snd.out); }
+    this.g.gain.setTargetAtTime(0.55, c.currentTime, 1.2);
+    this.playing = true; this.next = c.currentTime + 0.1;
+    this.iv = setInterval(() => this.sched(), 60);
+  },
+  stop() { if (!this.playing) return; this.playing = false; clearInterval(this.iv); if (this.g) this.g.gain.setTargetAtTime(0, snd.ctx.currentTime, 0.3); },
+  note(f, t0, d, g, type = 'triangle') { const c = snd.ctx, o = c.createOscillator(), v = c.createGain(); o.type = type; o.frequency.value = f; v.gain.setValueAtTime(0.0001, t0); v.gain.exponentialRampToValueAtTime(g, t0 + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(v); v.connect(this.g); o.start(t0); o.stop(t0 + d + 0.05); },
+  sched() {
+    const c = snd.ctx; if (!c) return;
+    const spb = 60 / (92 * this.tempo) / 2;   // eighth notes
+    while (this.next < c.currentTime + 0.25) {
+      const s = this.step, t0 = this.next, bar = Math.floor(s / 8) % 8, chord = [[62, 66, 69, 74], [59, 62, 66, 71], [55, 59, 62, 67], [57, 61, 64, 69]][Math.floor(bar / 2)];
+      const hz = (m) => 440 * Math.pow(2, (m - 69) / 12), pos = s % 8;
+      if (pos === 0 && bar % 2 === 0) { chord.slice(0, 3).forEach((m) => this.note(hz(m - 12), t0, spb * 15, 0.018, 'sine')); }      // soft pad
+      if (pos === 0 || pos === 4) this.note(hz(chord[0] - 24), t0, spb * 3, 0.06, 'sine');                                            // bass
+      const pat = [0, 2, 1, 3, 2, 1, 3, 2], skip = (s * 7 + bar * 3) % 11 === 0;
+      if (!skip) this.note(hz(chord[pat[pos]] + (pos === 7 && bar % 4 === 3 ? 12 : 0)), t0, spb * 1.6, 0.03);                         // marimba-ish arpeggio
+      if (this.tempo > 1.2) { const n = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); n.buffer = snd.noise; f.type = 'highpass'; f.frequency.value = 7000; v.gain.setValueAtTime(0.03, t0); v.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.04); n.connect(f); f.connect(v); v.connect(this.g); n.start(t0, Math.random()); n.stop(t0 + 0.06); }
+      this.step++; this.next += spb;
+    }
+  },
+  setTempo(k) { this.tempo = k; },
+};
+['pointerdown', 'touchend', 'keydown'].forEach((e) => document.addEventListener(e, () => { snd.ensure(); setTimeout(() => music.start(), 50); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden) music.stop(); });
 
 /* ---------- confetti ---------- */
 const fxc = $('#fx'), fxx = fxc.getContext('2d'); let parts = [];
 function fxSize() { const d = Math.min(2, devicePixelRatio || 1); fxc.width = innerWidth * d; fxc.height = innerHeight * d; fxx.setTransform(d, 0, 0, d, 0, 0); }
 function burst(x, y, cols, n, pw = 1) { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.6, sp = (250 + Math.random() * 500) * pw; parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 6, c: cols[i % cols.length], life: 1.6 + Math.random() }); } }
-function fxStep(dt) { if (!parts.length) { if (fxc._d) { fxx.clearRect(0, 0, innerWidth, innerHeight); fxc._d = 0; } return; } fxc._d = 1; fxx.clearRect(0, 0, innerWidth, innerHeight);
+let splats = [];
+function paintSplash(cols) {
+  for (let i = 0; i < 9; i++) {
+    const r = 30 + Math.random() * 70, x = Math.random() * innerWidth, y = Math.random() * innerHeight * 0.85;
+    const blobs = Array.from({ length: 7 + (Math.random() * 6 | 0) }, () => { const a = Math.random() * 6.28, d = r * (0.6 + Math.random() * 0.9); return [Math.cos(a) * d, Math.sin(a) * d, r * (0.12 + Math.random() * 0.28)]; });
+    const drips = Array.from({ length: 2 + (Math.random() * 3 | 0) }, () => ({ dx: (Math.random() - 0.5) * r * 1.2, w: r * (0.1 + Math.random() * 0.12), v: 40 + Math.random() * 90, len: 0 }));
+    splats.push({ x, y, r, c: cols[i % cols.length], blobs, drips, t: -i * 0.07, life: 2.8 });
+  }
+  snd.hiss(0.5, 0.12, 2400, 300, 0.8); setTimeout(() => snd.hiss(0.4, 0.09, 1800, 250, 0.8), 140);
+}
+function drawSplats(dt) {
+  for (let i = splats.length - 1; i >= 0; i--) {
+    const s = splats[i]; s.t += dt; if (s.t < 0) continue; if (s.t > s.life) { splats.splice(i, 1); continue; }
+    const k = Math.min(1, s.t / 0.12), a = Math.min(1, (s.life - s.t) / 0.7);
+    fxx.globalAlpha = a; fxx.fillStyle = s.c;
+    fxx.beginPath(); fxx.arc(s.x, s.y, s.r * k, 0, 7); fxx.fill();
+    for (const b of s.blobs) { fxx.beginPath(); fxx.arc(s.x + b[0] * k, s.y + b[1] * k, b[2] * k, 0, 7); fxx.fill(); }
+    for (const d of s.drips) { d.len = Math.min(s.r * 2.2, d.len + d.v * dt); const x = s.x + d.dx; fxx.fillRect(x - d.w / 2, s.y, d.w, d.len); fxx.beginPath(); fxx.arc(x, s.y + d.len, d.w * 0.75, 0, 7); fxx.fill(); }
+    fxx.globalAlpha = a * 0.35; fxx.fillStyle = '#fff'; fxx.beginPath(); fxx.arc(s.x - s.r * 0.3, s.y - s.r * 0.35, s.r * 0.25 * k, 0, 7); fxx.fill();
+  }
+  fxx.globalAlpha = 1;
+}
+function fxStep(dt) { if (splats.length) { fxc._d = 1; fxx.clearRect(0, 0, innerWidth, innerHeight); drawSplats(dt); if (!parts.length) return; } if (!parts.length) { if (fxc._d) { fxx.clearRect(0, 0, innerWidth, innerHeight); fxc._d = 0; } return; } fxc._d = 1; if (!splats.length) fxx.clearRect(0, 0, innerWidth, innerHeight);
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; if (p.life <= 0 || p.y > innerHeight + 30) { parts.splice(i, 1); continue; } p.vx *= Math.exp(-1.5 * dt); p.vy = p.vy * Math.exp(-1.5 * dt) + 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     fxx.globalAlpha = Math.min(1, p.life / 0.4); fxx.fillStyle = p.c; fxx.beginPath(); fxx.arc(p.x, p.y, p.r, 0, 7); fxx.fill(); fxx.fillStyle = 'rgba(255,255,255,.45)'; fxx.beginPath(); fxx.arc(p.x - p.r * .3, p.y - p.r * .3, p.r * .35, 0, 7); fxx.fill(); } fxx.globalAlpha = 1; }
 
@@ -1146,7 +1406,10 @@ scene.onStir = (k) => snd.stir(k);
 const PIGHEX = scene.ok ? scene.pig.map((l) => CS.hex(l)) : ['#e0413c', '#ffe300', '#0071c1', '#f7f7f6', '#353535'];
 
 /* ---------- state ---------- */
+const DROPS = 12;
+const modeName = (m) => t(m === 'memory' ? 'modeMemory' : m === 'drops' ? 'modeDrops' : m === 'reto' ? 'modeReto' : 'modeNormal');
 const G = { mode: 'home', phase: 'idle', target: null, amts: [0, 0, 0, 0, 0], held: new Set(), result: null, roundKey: null, coached: LS.get('coached', false), sub: '' };
+G.gm = 'normal'; G.soloMode = LS.get('soloMode', 'normal');
 const FULL = SC.FULL, total = () => G.amts.reduce((a, b) => a + b, 0);
 
 /* ---------- pots ---------- */
@@ -1161,13 +1424,14 @@ function renderPots() {
 }
 const canPour = () => G.phase === 'pour' && !scene.mixS && !scene.slide;
 function drop(i) {
+  if (G.gm === 'drops' && total() >= DROPS) { toast(t('noDrops')); vib([10, 40, 10]); return false; }
   if (total() >= FULL) { toast(t('full')); vib([10, 40, 10]); return false; }
   G.amts[i]++; scene.feed(i, 1); snd.pourTick(i); vib(5); updateUI(); return true;
 }
 function press(i) {
   snd.ensure();
   if (!canPour() || G.held.has(i)) return;
-  if (total() >= FULL) { toast(t('full')); return; }
+  if (total() >= FULL || (G.gm === 'drops' && total() >= DROPS)) { toast(t(G.gm === 'drops' ? 'noDrops' : 'full')); return; }
   G.held.add(i); document.querySelector(`.pot[data-i="${i}"]`).classList.add('on');
   scene.startStream(i); snd.pourStart(i); vib(12);
   drop(i);
@@ -1193,7 +1457,7 @@ window.addEventListener('keyup', (e) => { const k = KEYS[(e.key || '').toLowerCa
 
 function updateUI() {
   for (let i = 0; i < 5; i++) { const el = $('#ml' + i); if (el) el.textContent = G.amts[i] + ' ' + (i === 0 ? '' : ''); }
-  const k = Math.min(1, total() / FULL); $('#level').style.setProperty('--k', k.toFixed(3)); $('#levelT').textContent = Math.round(k * 100) + '%';
+  const dm = G.gm === 'drops', k = Math.min(1, total() / (dm ? DROPS : FULL)); $('#level').style.setProperty('--k', k.toFixed(3)); $('#levelT').textContent = dm ? (DROPS - total()) + '💧' : Math.round(k * 100) + '%'; $('.levelw').classList.toggle('drops', dm);
   const ready = canPour() && total() > 0 && !scene.busy();
   $('#bMix').disabled = !ready; $('#bFresh').disabled = !(canPour() && total() > 0 && !scene.busy());
   $('#controls').classList.toggle('hidden', G.phase !== 'pour' && G.phase !== 'intro');
@@ -1212,6 +1476,8 @@ function setChip() {
   $('#fT').style.background = G.target.hex; $('#tagT').style.color = inkFor(G.target.lab); $('#tagT').textContent = t('target'); $('#tagY').textContent = t('yours');
   $('#tName').textContent = CS.nameText(G.target.name, lang); $('#tCode').textContent = G.target.hex.toUpperCase();
   $('#tSub').textContent = typeof G.sub === 'function' ? G.sub() : G.sub;
+  const mh = !!G.memHidden && !G.result; c.classList.toggle('memhide', mh);
+  if (mh) { $('#tName').textContent = t('hiddenC'); $('#tCode').textContent = '#??????'; }
   if (G.result) { $('#fY').style.background = G.result.hex; $('#tagY').style.color = inkFor(G.result.lab); c.classList.add('split'); } else c.classList.remove('split');
 }
 function setTop() {
@@ -1220,17 +1486,25 @@ function setTop() {
   else if (G.mode === 'online' && R.data) {
     tag.textContent = `${t('room')} ${R.code}`;
     const D = R.data; if (D.phase === 'lobby') { right.innerHTML = ''; return; }
-    let h = `<span class="dots">`; for (let i = D.rounds ? 0 : Math.max(0, D.round - 7); i < (D.rounds || D.round + 1); i++) { const s = subsOf(i)[me]; h += s ? `<i class="dot f" style="background:${esc(s.hex)}" title="${s.s}"></i>` : `<i class="dot${i === D.round ? ' cur' : ''}"></i>`; } right.innerHTML = h + '</span>';
+    let h = `<span class="dots">`; const TR = totalRounds(D); for (let i = TR && TR <= 12 ? 0 : Math.max(0, D.round - 7); i < (TR && TR <= 12 ? TR : D.round + 1); i++) { const s = subsOf(i)[me]; h += s ? `<i class="dot f" style="background:${esc(s.hex)}" title="${s.s}"></i>` : `<i class="dot${i === D.round ? ' cur' : ''}"></i>`; } right.innerHTML = h + '</span>';
   } else { tag.textContent = 'Kleurmix'; right.innerHTML = ''; }
 }
 
 /* ---------- rounds ---------- */
 function newRound(target, sub, intro) {
-  G.target = target; G.sub = sub; G.amts = [0, 0, 0, 0, 0]; G.result = null; G.phase = 'pour';
+  G.target = target; G.sub = sub; G.amts = [0, 0, 0, 0, 0]; G.result = null; G.phase = 'pour'; G.memHidden = false; G.memUntil = 0;
   $('#score').className = 'score'; closeSheet(); setChip(); setTop(); renderPots();
   scene.setLabel(typeof sub === 'function' ? sub() : sub);
-  if (intro && intro.at - clockNow(intro.online) > 250) { G.phase = 'intro'; G.intro = intro; showRoundIntro(); }
+  if (intro && intro.at - clockNow(intro.online) > 250) { G.phase = 'intro'; G.intro = intro; showRoundIntro(); } else memArm();
   updateUI();
+}
+/* ---------- memory mode: 5 s to look, then the target hides until the reveal ---------- */
+function memArm() { if (G.gm === 'memory') G.memUntil = Date.now() + 5000; }
+function memTick() {
+  if (G.gm !== 'memory' || !G.memUntil || G.memHidden || G.result || !G.target) return;
+  const left = G.memUntil - Date.now();
+  if (left > 0) { const s = Math.ceil(left / 1000); if ($('#tSub').dataset.m !== String(s)) { $('#tSub').dataset.m = s; $('#tSub').textContent = `${t('memorize')} ${s}`; if (s <= 3) snd.tone(880, 0.05, 0.04, 'sine', 880); } $('#chip').style.setProperty('--mk', (left / 5000).toFixed(3)); return; }
+  G.memHidden = true; $('#tSub').dataset.m = ''; snd.whoosh(false); vib(15); setChip();
 }
 /* ---------- round intro: the new colour is shown big, then (online) a synced 3-2-1 ---------- */
 const clockNow = (synced) => Date.now() + (synced ? (R.offset || 0) : 0);
@@ -1249,7 +1523,7 @@ function introTick() {
     if (n >= 1 && n <= 3) { el.textContent = n; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); snd.tone(n === 1 ? 784 : 659, 0.09, 0.07, 'sine', n === 1 ? 784 : 659); vib(10); }
   }
   if (left <= 0) {
-    G.intro = null; G.phase = 'pour'; updateUI();
+    G.intro = null; G.phase = 'pour'; memArm(); updateUI();
     const r = $('#rintro'); if (I.count && el) { el.textContent = t('goShout'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop', 'go'); snd.bell(1175, 0.6, 0.06); vib([20]); }
     setTimeout(() => { r.classList.add('out'); setTimeout(() => r.classList.remove('show', 'out'), 450); }, I.count ? 550 : 0);
   }
@@ -1276,7 +1550,7 @@ async function doMix(force) {
   [...G.held].forEach(release);
   G.phase = 'mixing'; updateUI(); closeSheet();
   const amts = G.amts.slice(), lin = CS.mix(amts), lab = CS.lab(lin);
-  const de = CS.de00(lab, G.target.lab), s = CS.score(de);
+  const de = CS.de00(lab, G.target.lab), s = CS.score(Math.max(0, de - (G.target.bestDE || 0)));
   const res = { s, de: Math.round(de * 100) / 100, hex: CS.hex(lin), lin, lab, amts };
   snd.whoosh(true); vib([14]);
   if (G.mode === 'online') submitOnline(res);   // saved straight away, shown after the reveal
@@ -1285,7 +1559,7 @@ async function doMix(force) {
   await reveal(res);
 }
 async function reveal(res) {
-  G.phase = 'reveal'; G.result = null; updateUI();
+  G.phase = 'reveal'; G.result = null; G.memHidden = false; updateUI(); setChip();
   const chip = $('#chip'); chip.classList.add('split'); $('#fY').style.background = 'transparent';
   $('#tagY').style.color = inkFor(res.lab);
   await sleep(240);
@@ -1308,6 +1582,7 @@ async function reveal(res) {
   num.textContent = res.s; const tier = tierOf(res.s);
   sc.classList.add('pop'); if (tier >= 4) sc.classList.add('gold'); $('#scoreLbl').textContent = t('tiers')[tier];
   snd.reveal(res.s);
+  try { rewards(res, sc); } catch (e) { console.error(e); }
   if (tier >= 2) { const r = sc.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, [res.hex, G.target.hex, '#ffffff', tier >= 4 ? '#d9ae55' : res.hex], tier >= 4 ? 80 : 30, tier >= 4 ? 1.2 : 0.8); vib(tier >= 4 ? [20, 40, 20, 40, 60] : [16, 40, 24]); }
   await sleep(tier >= 4 ? 1300 : 850);
   G.phase = 'result';
@@ -1339,12 +1614,12 @@ const resultHead = (label, res) => `<div class="sh-row"><div><div class="sh-k">$
 const roundsGrid = (list) => `<div class="rounds">${list.map((a, i) => a ? `<div class="rd"><span class="pr"><i style="background:${esc(a.t)}"></i><i style="background:${esc(a.hex)}"></i></span><b>${a.s}</b><small>${a.label || t('color') + ' ' + (i + 1)}</small></div>` : `<div class="rd empty"><span class="pr"><i></i><i></i></span><b>–</b><small>${t('color')} ${i + 1}</small></div>`).join('')}</div>`;
 
 /* ---------- SOLO ---------- */
-const soloSub = () => `${t('practice')} · #${solo.n + 1}`;
-function startSolo() { G.mode = 'solo'; G.roundKey = null; freshThen(() => newRound(CS.target('solo:' + Date.now() + ':' + Math.random()), soloSub, { at: Date.now() + 1700, label: t('newColor') + ' · #' + (solo.n + 1), count: false, online: false })); }
+const soloSub = () => `${t('practice')} · ${modeName(G.gm)} · #${solo.n + 1}`;
+function startSolo(mode) { if (mode) { G.soloMode = mode; LS.set('soloMode', mode); } hidePlaybar(); demoStop(); G.mode = 'solo'; G.gm = G.soloMode; G.roundKey = null; freshThen(() => newRound(CS.target('solo:' + Date.now() + ':' + Math.random(), G.gm === 'drops' ? DROPS : 0), soloSub, { at: Date.now() + 1700, label: modeName(G.gm) + ' · #' + (solo.n + 1), count: false, online: false })); }
 function afterSolo(res) {
   const prev = solo.streak;
   solo.n++; solo.sum += res.s; solo.best = Math.max(solo.best, res.s);
-  if (res.s >= 80) { solo.streak++; solo.bestStreak = Math.max(solo.bestStreak, solo.streak); } else solo.streak = 0;
+  if (res.s >= 80) { solo.streak++; solo.bestStreak = Math.max(solo.bestStreak, solo.streak); if (solo.streak >= 5) award('streak5'); if (solo.streak >= 10) award('streak10'); } else solo.streak = 0;
   solo.recent = [{ t: G.target.hex, hex: res.hex, s: res.s, label: '#' + solo.n }].concat(solo.recent || []).slice(0, 6);
   LS.set('solo', solo); setTop();
   G.soloSheet = { res, prev }; soloSheet();
@@ -1365,28 +1640,65 @@ function goHome() {
   [...G.held].forEach(release);
   if (G.mode === 'online') leaveRoom(true);
   G.mode = 'home'; G.target = null; G.result = null; G.phase = 'idle'; $('#score').className = 'score';
-  setChip(); setTop(); updateUI(); scene.setLabel('');
-  const ok = !!cfg();
-  openSheet(`<div class="stack">
-    <div><h2>Kleurmix</h2><p class="mut" style="margin-top:4px">${t('tagline')}</p></div>
+  setChip(); setTop(); updateUI(); scene.setLabel(''); closeSheet();
+  // the scene stays fully visible: just a big Play button at the bottom
+  const pb = $('#playbar');
+  pb.innerHTML = `<button class="playbtn" id="pbPlay"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>${t('play')}</button>
+    ${standalone() ? '' : `<button class="pblink" id="pbInstall">⤓ ${t('install')}</button><p class="fine" id="hInstallHelp" style="display:none;text-align:center;margin:4px 0 0;max-width:300px"></p>`}`;
+  pb.classList.add('show');
+  $('#pbPlay').onclick = () => { snd.ensure(); snd.tick(0.6); vib(10); showMenu(); };
+  if ($('#pbInstall')) $('#pbInstall').onclick = doInstall;
+  demoStart();
+}
+const hidePlaybar = () => $('#playbar').classList.remove('show');
+function menuSheet(html, back) {
+  hidePlaybar(); demoStop();
+  openSheet(`<div class="stack">${html}<button class="btn ghost" id="mBack" style="height:44px">${t('back')}</button></div>`);
+  $('#mBack').onclick = back;
+}
+function showMenu() {
+  menuSheet(`<div><h2>Kleurmix</h2><p class="mut" style="margin-top:4px">${t('tagline')}</p></div>
     <input class="inp" id="iName" maxlength="16" autocomplete="off" placeholder="${t('yourName')}" value="${esc(myName)}">
-    <button class="btn solid" id="hSolo">${t('solo')}</button>
+    <button class="mcard" id="mSolo"><span class="mi">🎨</span><span><b>${t('onePlayer')}</b><small>${t('onePlayerSub')}</small></span><span class="ar">›</span></button>
+    <button class="mcard" id="mMulti"><span class="mi">👥</span><span><b>${t('multi')}</b><small>${t('multiSub')}</small></span><span class="ar">›</span></button>
+    ${FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey ? '' : `<button class="btn ghost" id="hCfg" style="height:42px;font-size:14px">${t('cfgBtn')}</button>`}`, goHome);
+  const nameIn = $('#iName'); nameIn.oninput = () => { myName = nameIn.value.trim().slice(0, 16); LS.set('name', myName); };
+  $('#mSolo').onclick = () => { snd.tick(0.5); showModes(); };
+  $('#mMulti').onclick = () => { snd.tick(0.5); showMulti(); };
+  if ($('#hCfg')) $('#hCfg').onclick = showCfg;
+}
+function showModes() {
+  const card = (m, icon) => `<button class="mcard${G.soloMode === m ? ' sel' : ''}" data-m="${m}"><span class="mi">${icon}</span><span><b>${modeName(m)}</b><small>${t(m === 'memory' ? 'modeMemorySub' : m === 'drops' ? 'modeDropsSub' : 'modeNormalSub')}</small></span><span class="ar">›</span></button>`;
+  menuSheet(`<div><h2>${t('onePlayer')}</h2><p class="mut" style="margin-top:4px">${t('chooseMode')}</p></div>${card('normal', '🎨')}${card('memory', '🐘')}${card('drops', '💧')}`, showMenu);
+  document.querySelectorAll('.mcard[data-m]').forEach((b) => b.onclick = () => { snd.tick(0.5); startSolo(b.dataset.m); });
+}
+function showMulti() {
+  const ok = !!cfg();
+  menuSheet(`<div><h2>${t('multi')}</h2><p class="mut" style="margin-top:4px">${t('multiSub')}</p></div>
+    <input class="inp" id="iName" maxlength="16" autocomplete="off" placeholder="${t('yourName')}" value="${esc(myName)}">
     <button class="btn acc" id="hCreate" ${ok ? '' : 'disabled'}>${t('create')}</button>
-    <div class="row"><input class="inp code" id="iCode" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn ghost" id="hJoin" ${ok ? '' : 'disabled'}>${t('join')}</button></div>
-    <p class="fine" style="text-align:center;margin:0">${ok ? '● ' + t('fbOk') : t('noFb')}</p>
-    ${standalone() ? '' : `<button class="btn ghost" id="hInstall" style="height:44px;font-size:15px">⤓ ${t('install')}</button><p class="fine" id="hInstallHelp" style="display:none;text-align:center;margin:0"></p>`}
-    ${FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey ? '' : `<button class="btn ghost" id="hCfg" style="height:42px;font-size:14px">${t('cfgBtn')}</button>`}
-  </div>`);
+    <div class="row"><input class="inp code" id="iCode" maxlength="4" autocomplete="off" placeholder="ABCD"><button class="btn solid" id="hJoin" ${ok ? '' : 'disabled'}>${t('join')}</button></div>
+    <p class="fine" style="text-align:center;margin:0">${ok ? '● ' + t('fbOk') : t('noFb')}</p>`, showMenu);
   const nameIn = $('#iName'); nameIn.oninput = () => { myName = nameIn.value.trim().slice(0, 16); LS.set('name', myName); };
   $('#iCode').oninput = (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); };
-  $('#hSolo').onclick = startSolo;
   $('#hCreate').onclick = createRoom;
   $('#hJoin').onclick = () => joinRoom($('#iCode').value);
-  if ($('#hCfg')) $('#hCfg').onclick = showCfg;
-  if ($('#hInstall')) $('#hInstall').onclick = doInstall;
   const q = new URLSearchParams(location.search).get('sala'); if (q) $('#iCode').value = q.toUpperCase();
 }
+/* ---------- attract mode on the start screen: the nozzles pour little demo streams ---------- */
+let demoT = null, demoOn = false;
+function demoStart() { if (demoOn) return; demoOn = true; clearTimeout(demoT); demoT = setTimeout(demoStep, $('#splash') ? 3600 : 1200); }
+function demoStop() { demoOn = false; clearTimeout(demoT); for (let i = 0; i < 5; i++) if (scene.disp[i].stream) scene.stopStream(i); }
+function demoStep() {
+  if (!demoOn || G.mode !== 'home' || !scene.ok) return;
+  if (scene.slide || scene.mixS) { demoT = setTimeout(demoStep, 800); return; }
+  if (scene.landed() > 16 && !scene.streams.length) { scene.freshTin().then(() => { demoT = setTimeout(demoStep, 900); }); snd.slide(); return; }
+  const i = Math.floor(Math.random() * 5), n = i === 4 ? 1 : 1 + Math.floor(Math.random() * 4);
+  scene.startStream(i); scene.feed(i, 1); snd.pourStart(i);
+  let k = 1; const iv = setInterval(() => { if (!demoOn || k >= n) { clearInterval(iv); scene.stopStream(i); snd.pourStop(i); demoT = setTimeout(demoStep, 900 + Math.random() * 1400); return; } scene.feed(i, 1); k++; }, 160);
+}
 function showCfg() {
+  hidePlaybar(); demoStop();
   const c = LS.get('fbcfg', null);
   openSheet(`<div class="stack"><h2>Firebase</h2><p class="fine" style="margin:0">${t('cfgHelp')}</p>
     <textarea class="inp" id="iCfg" placeholder="const firebaseConfig = { apiKey: ..., databaseURL: ... }">${c ? esc(JSON.stringify(c, null, 1)) : ''}</textarea>
@@ -1396,6 +1708,7 @@ function showCfg() {
   $('#cClear').onclick = () => { try { localStorage.removeItem('kleurmix:fbcfg'); } catch (e) {} location.reload(); };
 }
 function showHelp() {
+  if (G.mode === 'home') { hidePlaybar(); demoStop(); }
   const wasOpen = $('#sheet').classList.contains('open');
   openSheet(`<h2>${t('helpTitle')}</h2><ol class="how">${t('how').map((s, i) => `<li>${s}${i === 0 ? ` <span style="display:inline-flex;gap:3px;vertical-align:middle">${PIGHEX.map((c) => `<i style="width:13px;height:13px;border-radius:50%;background:${c};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>`).join('')}</span>` : ''}</li>`).join('')}</ol>
     <p class="fine">${t('howFine')}</p><div class="btns one"><button class="btn solid" id="hGo">${t('go')}</button></div>`);
@@ -1406,24 +1719,33 @@ const rebind = () => { if (G.mode === 'online' && R.data) { lastSheetKey = ''; o
 $('#bHelp').onclick = () => { snd.tick(0.3); showHelp(); };
 $('#bSet').onclick = () => { snd.ensure(); snd.tick(0.3); showSettings(); };
 function showSettings() {
+  if (G.mode === 'home') { hidePlaybar(); demoStop(); }
   const wasOpen = $('#sheet').classList.contains('open') && G.mode !== 'home';
   const row = (id, label, sub, on) => `<label class="set"><span><b>${label}</b><small>${sub}</small></span><input type="checkbox" role="switch" id="${id}" ${on ? 'checked' : ''}><i class="sw"></i></label>`;
   const avg = solo.n ? Math.round(solo.sum / solo.n) : 0;
   openSheet(`<h2>${t('settings')}</h2>
     ${row('stSound', t('sound'), t('soundSub'), snd.on)}
+    ${row('stMusic', t('music'), t('musicSub'), music.on)}
     ${row('stHap', t('haptics'), t('hapticsSub'), hapOn)}
+    <div class="sh-k" style="margin:16px 0 8px">${t('level')} ${levelOf(prog.xp)} · ${prog.xp - xpFor(levelOf(prog.xp))}/${xpFor(levelOf(prog.xp) + 1) - xpFor(levelOf(prog.xp))} XP</div>
+    <div class="xpbar"><i style="width:${(100 * (prog.xp - xpFor(levelOf(prog.xp))) / (xpFor(levelOf(prog.xp) + 1) - xpFor(levelOf(prog.xp)))).toFixed(1)}%"></i></div>
+    <div class="sh-k" style="margin:16px 0 8px">${t('medals')} · ${Object.keys(prog.medals).length}/${MEDALS.length}</div>
+    <div class="medals">${MEDALS.map((m) => `<button class="md${prog.medals[m[0]] ? '' : ' lock'}" data-d="${esc(lang === 'es' ? m[3] : m[5])}"><span>${m[1]}</span><small>${esc(lang === 'es' ? m[2] : m[4])}</small></button>`).join('')}</div>
     <div class="sh-k" style="margin:16px 0 8px">${t('stats')}</div>
     <div class="grid3"><div><b>${solo.n}</b><span>${t('stSolo')}</span></div><div><b>${avg}</b><span>${t('stAvg')}</span></div><div><b>${solo.best}</b><span>${t('stBest')}</span></div>
       <div><b>${solo.bestStreak}</b><span>${t('stStreak')}</span></div><div><b>${online.games}</b><span>${t('stGames')}</span></div><div><b>${online.wins}</b><span>${t('stWins')}</span></div></div>
     <button class="btn ghost" id="stReset" style="margin-top:14px">${t('reset')}</button>
     <div class="btns one"><button class="btn solid" id="stClose">${t('close')}</button></div>`);
-  $('#stSound').onchange = (e) => { snd.on = e.target.checked; LS.set('sound', snd.on); if (snd.on) { snd.ensure(); snd.tick(0.5); } else Object.keys(snd.pours).forEach((i) => snd.pourStop(i)); };
+  $('#stSound').onchange = (e) => { snd.on = e.target.checked; LS.set('sound', snd.on); if (snd.on) { snd.ensure(); snd.tick(0.5); music.start(); } else { Object.keys(snd.pours).forEach((i) => snd.pourStop(i)); music.stop(); } };
   $('#stHap').onchange = (e) => { hapOn = e.target.checked; LS.set('haptics', hapOn); vib(15); };
+  $('#stMusic').onchange = (e) => { music.on = e.target.checked; LS.set('music', music.on); if (music.on) { snd.ensure(); music.start(); } else music.stop(); };
+  document.querySelectorAll('.md').forEach((b) => b.onclick = () => toast((b.classList.contains('lock') ? t('locked') + ': ' : '') + b.dataset.d));
   $('#stReset').onclick = (e) => {
     const b = e.currentTarget;
     if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = t('resetSure'); b.classList.add('arm'); return; }
     Object.assign(solo, { n: 0, sum: 0, best: 0, streak: 0, bestStreak: 0, recent: [] }); LS.set('solo', solo);
     Object.assign(online, { games: 0, wins: 0 }); LS.set('online', online);
+    Object.assign(prog, { xp: 0, medals: {}, combo: 0, mixes: 0 }); saveProg(); setLevelPill();
     toast(t('resetDone')); setTop(); showSettings();
   };
   $('#stClose').onclick = () => { if (G.mode === 'home') goHome(); else if (wasOpen) rebind(); else closeSheet(); };
@@ -1432,7 +1754,7 @@ $('#bHome').onclick = () => { snd.tick(0.3); goHome(); };
 $('#bLang').onclick = () => { lang = lang === 'es' ? 'nl' : 'es'; LS.set('lang', lang); applyLang(); };
 function applyLang() {
   document.documentElement.lang = lang; $('#bLang').textContent = lang === 'es' ? 'NL' : 'ES'; $('#mixTxt').textContent = t('mix');
-  renderPots(); setChip(); setTop();
+  renderPots(); setChip(); setTop(); setLevelPill();
   if (G.mode === 'home') goHome(); else if (G.mode === 'online' && R.data) { lastSheetKey = ''; onRoom(); }
   else if (G.mode === 'solo' && G.phase === 'result' && G.soloSheet) soloSheet();
 }
@@ -1451,7 +1773,8 @@ const needName = () => { if (myName) return false; toast(t('needName')); const n
 async function createRoom() {
   if (needName()) return; const d = getDb(); if (!d) return;
   let code; for (let k = 0; k < 6; k++) { code = genCode(); const s = await d.ref('kleurmix/rooms/' + code).get(); if (!s.exists() || Date.now() - (s.val().created || 0) > 864e5) break; }
-  await d.ref('kleurmix/rooms/' + code).set({ host: me, phase: 'lobby', round: 0, rounds: 5, timer: 0, seed: Math.random().toString(36).slice(2), created: firebase.database.ServerValue.TIMESTAMP });
+  award('host');
+  await d.ref('kleurmix/rooms/' + code).set({ host: me, phase: 'lobby', round: 0, rounds: 5, timer: 0, mode: 'normal', bonus: false, seed: Math.random().toString(36).slice(2), created: firebase.database.ServerValue.TIMESTAMP });
   enterRoom(code);
 }
 async function joinRoom(code) {
@@ -1464,6 +1787,7 @@ async function joinRoom(code) {
   enterRoom(code);
 }
 function enterRoom(code) {
+  hidePlaybar(); demoStop();
   const d = getDb(); R.code = code; R.ref = d.ref('kleurmix/rooms/' + code); G.mode = 'online'; G.roundKey = null; lastSheetKey = '';
   const pref = R.ref.child('players/' + me);
   pref.update({ name: myName, online: true, joined: firebase.database.ServerValue.TIMESTAMP });
@@ -1483,27 +1807,63 @@ function leaveRoom(silent) {
 const isHost = () => R.data && R.data.host === me;
 const players = () => Object.entries((R.data && R.data.players) || {}).map(([id, p]) => ({ id, ...p })).sort((a, b) => (a.joined || 0) - (b.joined || 0));
 const subsOf = (r) => ((R.data && R.data.subs && R.data.subs[r]) || {});
-const targetFor = (r) => CS.target(R.data.seed + ':' + r);
-function totals() { const tot = {}, subs = (R.data && R.data.subs) || {}; Object.keys(subs).forEach((r) => { if (+r > R.data.round) return; Object.entries(subs[r] || {}).forEach(([id, v]) => { tot[id] = (tot[id] || 0) + (v.s || 0); }); }); return tot; }
-const plRow = (p, right, extra = '') => `<div class="pl${p.id === me ? ' me' : ''}${p.online === false ? ' off' : ''}"><div class="av" style="background:${avColor(p.id)}">${esc((p.name || '?')[0].toUpperCase())}</div><div class="nm">${esc(p.name || '?')}${p.id === R.data.host ? ` <span class="tg">${t('host')}</span>` : ''}</div>${extra}${right}</div>`;
-const ofN = (r) => (R.data.rounds ? `${t('color')} ${r + 1} ${t('of')} ${R.data.rounds}` : `${t('color')} ${r + 1}`);
+const chCache = {};
+function challengeTarget(c) {
+  if (!c || !/^#[0-9a-f]{6}$/i.test(c.hex || '')) return null;
+  const k = c.hex + ':' + c.best; if (chCache[k]) return chCache[k];
+  const lin = CS.fromHex(c.hex), lab = CS.lab(lin);
+  return (chCache[k] = { hex: c.hex.toLowerCase(), lin, lab, amts: arr5(c.amts), bestDE: +c.best || 0, name: CS.named(lab, c.hex), by: c.name || '' });
+}
+const targetFor = (r) => (R.data.mode === 'reto' ? challengeTarget(R.data.challenges && R.data.challenges[r]) : CS.target(R.data.seed + ':' + r, R.data.mode === 'drops' ? DROPS : 0));
+function nextPicker(cur) { const L = livePlayers(); if (!L.length) return null; const i = L.findIndex((p) => p.id === cur); return L[(i + 1) % L.length].id; }
+// speed bonus: +5 for whoever mixed first (by server time) among those who scored 80+
+function bonusWinner(r) { const D = R.data; if (!D || !D.bonus) return null; let w = null; Object.entries(subsOf(r)).forEach(([id, v]) => { if (v.s >= 80 && typeof v.t === 'number' && (!w || v.t < w.t)) w = { id, t: v.t }; }); return w ? w.id : null; }
+function totals() { const tot = {}, subs = (R.data && R.data.subs) || {}; Object.keys(subs).forEach((r) => { if (+r > R.data.round) return; Object.entries(subs[r] || {}).forEach(([id, v]) => { tot[id] = (tot[id] || 0) + (v.s || 0); }); const w = bonusWinner(+r); if (w && (+r < R.data.round || R.data.phase !== 'play')) tot[w] = (tot[w] || 0) + 5; }); return tot; }
+const plRow = (p, right, extra = '', sub = '') => `<div class="pl${p.id === me ? ' me' : ''}${p.online === false ? ' off' : ''}"><div class="av" style="background:${avColor(p.id)}">${esc((p.name || '?')[0].toUpperCase())}</div><div class="nm">${esc(p.name || '?')}${p.id === R.data.host ? ` <span class="tg">${t('host')}</span>` : ''}${sub ? `<div class="rcp">${sub}</div>` : ''}</div>${extra}${right}</div>`;
+// Firebase may hand arrays back as {0:..,1:..}: always turn them into a 5-number list
+const arr5 = (v) => [0, 1, 2, 3, 4].map((i) => +((v || {})[i] || 0));
+const recipeDots = (amts) => arr5(amts).map((n, i) => (n ? `<span><i style="background:${PIGHEX[i]}"></i>${n}</span>` : '')).join('');
+const totalRounds = (D) => (D && D.rounds ? (D.mode === 'reto' ? D.rounds * (D.nStart || 2) : D.rounds) : 0);
+const ofN = (r) => (totalRounds(R.data) ? `${t('color')} ${r + 1} ${t('of')} ${totalRounds(R.data)}` : `${t('color')} ${r + 1}`);
+const livePlayers = () => players().filter((p) => p.online !== false);
 const roundSub = () => `${ofN(R.data.round)} · ${t('room')} ${R.code}`;
 const INTRO_MS = 4200;   // time between the host starting a round and pouring (3-2-1 for everybody at once)
 const startAt = (D) => (D.roundStart || 0) + INTRO_MS;
 let lastSheetKey = '';
 function sheetOnce(key, fn) { if (key === lastSheetKey && $('#sheet').classList.contains('open')) { fn(true); return; } lastSheetKey = key; fn(false); }
 
+/* ---------- reactions: emoji that float up on everybody's screen ---------- */
+const EMO = ['😂', '🔥', '😱', '👏', '😭', '🎨'];
+const reactBar = () => `<div class="reacts">${EMO.map((e) => `<button data-e="${e}">${e}</button>`).join('')}</div>`;
+let lastReact = 0; const seenReact = {};
+function bindReacts() { document.querySelectorAll('.reacts button').forEach((b) => b.onclick = () => { if (Date.now() - lastReact < 350) return; lastReact = Date.now(); G.reactN = (G.reactN || 0) + 1; vib(6); R.ref.child('react/' + me).set({ e: b.dataset.e, n: G.reactN, name: myName }); }); }
+function processReacts(rx) {
+  Object.entries(rx || {}).forEach(([pid, v]) => {
+    if (!v) return;
+    if (!(pid in seenReact)) { seenReact[pid] = v.n; if (pid === me) G.reactN = Math.max(G.reactN || 0, v.n); return; }
+    if (v.n > seenReact[pid]) { seenReact[pid] = v.n; floatEmoji(v.e, v.name, avColor(pid)); }
+  });
+}
+function floatEmoji(e, name, col) {
+  if (!EMO.includes(e)) return;
+  const f = document.createElement('div'); f.className = 'floatemo'; f.style.left = (12 + Math.random() * 76) + '%'; f.style.setProperty('--dx', ((Math.random() - 0.5) * 80) + 'px');
+  f.innerHTML = `<span>${e}</span><small style="background:${col}">${esc(name || '')}</small>`; document.body.appendChild(f);
+  snd.tone(700 + Math.random() * 400, 0.06, 0.05, 'sine'); setTimeout(() => f.remove(), 2600);
+}
 function onRoom() {
   const D = R.data; if (!D) { toast(t('badCode')); leaveRoom(); return; }
+  processReacts(D.react);
   const ps = players(), host = ps.find((p) => p.id === D.host);
   if ((!host || host.online === false) && ps.length) { const first = ps.find((p) => p.online !== false); if (first && first.id === me) R.ref.child('host').set(me); }
   setTop();
   if (D.phase === 'lobby') { if (G.target && G.phase !== 'swap') { G.target = null; G.result = null; G.phase = 'idle'; setChip(); updateUI(); $('#score').className = 'score'; } renderLobby(); }
+  else if (D.phase === 'pick') renderPick();
   else if (D.phase === 'play') renderPlay();
   else if (D.phase === 'result') { renderResult(); checkAdvance(); }
   else if (D.phase === 'end') renderEnd();
 }
 function renderLobby() {
+  G.pickKey = null;
   const D = R.data, ps = players();
   const body = () => `<div style="text-align:center"><div class="sh-k">${t('roomCode')}</div><div class="bigcode">${R.code}</div></div>
     <button class="btn ghost" id="lShare" style="height:46px">${t('shareLink')}</button>
@@ -1511,14 +1871,23 @@ function renderLobby() {
     <div class="plist">${ps.map((p) => plRow(p, p.id === me ? `<span class="tg">${t('you')}</span>` : '')).join('')}</div>
     ${isHost() ? `<div class="sh-k" style="margin:14px 0 8px">${t('format')}</div><div class="seg4" id="lRounds">${[5, 10, 20, 0].map((n) => `<button data-n="${n}" class="${n === (D.rounds || 0) ? 'on' : ''}">${n ? t('bestOf')(n) : t('unlimited')}</button>`).join('')}</div>
       <div class="sh-k" style="margin:12px 0 8px">${t('time')}</div><div class="seg4" id="lTimer">${[0, 30, 60].map((n) => `<button data-n="${n}" class="${n === (D.timer || 0) ? 'on' : ''}">${n ? t('secs')(n) : t('noTime')}</button>`).join('')}</div>
+      <div class="sh-k" style="margin:12px 0 8px">${t('gameModeL')}</div><div class="seg4" id="lMode">${['normal', 'memory', 'drops', 'reto'].map((m) => `<button data-m="${m}" class="${m === (D.mode || 'normal') ? 'on' : ''}">${modeName(m)}</button>`).join('')}</div>
+      ${D.mode === 'reto' ? `<p class="fine" style="margin:8px 0 0">🎯 ${t('retoHint')(D.rounds)}</p>` : ''}
+      <div class="sh-k" style="margin:12px 0 8px">⚡ ${t('speedBonus')} <span style="font-weight:400">· ${t('speedBonusSub')}</span></div><div class="seg4" id="lBonus">${[true, false].map((v) => `<button data-v="${v ? 1 : 0}" class="${!!D.bonus === v ? 'on' : ''}">${v ? t('yes') : t('no')}</button>`).join('')}</div>
       <div class="btns one"><button class="btn acc" id="lStart">${t('start')}</button></div>`
-      : `<p class="sh-line" style="text-align:center">${D.rounds ? t('bestOf')(D.rounds) : t('unlimited')} · ${D.timer ? t('secs')(D.timer) : t('noTime')}</p><p class="fine" style="text-align:center">${t('waitHost')}</p>`}
+      : `<p class="sh-line" style="text-align:center">${D.rounds ? t('bestOf')(D.rounds) : t('unlimited')} · ${D.timer ? t('secs')(D.timer) : t('noTime')} · ${modeName(D.mode || 'normal')}${D.bonus ? ' · ⚡+5' : ''}</p>${D.mode === 'reto' ? `<p class="fine" style="text-align:center;margin:0">🎯 ${t('retoHint')(D.rounds)}</p>` : ''}<p class="fine" style="text-align:center">${t('waitHost')}</p>`}
     <div class="btns one" style="margin-top:8px"><button class="btn ghost" id="lLeave" style="height:44px">${t('leave')}</button></div>`;
   lastSheetKey = 'lobby'; openSheet(body());
   $('#lShare').onclick = shareRoom; $('#lLeave').onclick = () => leaveRoom();
   document.querySelectorAll('#lRounds button').forEach((b) => b.onclick = () => R.ref.child('rounds').set(+b.dataset.n));
   document.querySelectorAll('#lTimer button').forEach((b) => b.onclick = () => R.ref.child('timer').set(+b.dataset.n));
-  if ($('#lStart')) $('#lStart').onclick = () => { if (isHost()) R.ref.update({ phase: 'play', round: 0, subs: null, ready: null, roundStart: firebase.database.ServerValue.TIMESTAMP }); };
+  document.querySelectorAll('#lMode button').forEach((b) => b.onclick = () => R.ref.child('mode').set(b.dataset.m));
+  document.querySelectorAll('#lBonus button').forEach((b) => b.onclick = () => R.ref.child('bonus').set(b.dataset.v === '1'));
+  if ($('#lStart')) $('#lStart').onclick = () => {
+    if (!isHost()) return;
+    if (D.mode === 'reto') { const L = livePlayers(); if (L.length < 2) { toast(t('retoNeed2')); return; } R.ref.update({ phase: 'pick', round: 0, subs: null, ready: null, challenges: null, picker: L[0].id, nStart: L.length }); return; }
+    R.ref.update({ phase: 'play', round: 0, subs: null, ready: null, roundStart: firebase.database.ServerValue.TIMESTAMP });
+  };
 }
 async function shareRoom() {
   const url = location.origin + location.pathname + '?sala=' + R.code;
@@ -1528,22 +1897,24 @@ async function shareRoom() {
 }
 function renderPlay() {
   const D = R.data, key = D.seed + ':' + D.round, mine = subsOf(D.round)[me];
+  if (D.mode === 'reto' && D.picker === me) { renderSpect(); return; }
   if (G.roundKey !== key) {
     G.roundKey = key; lastSheetKey = ''; [...G.held].forEach(release);
     const tg = targetFor(D.round);
     freshThen(() => {
-      newRound(tg, roundSub, { at: startAt(D), label: ofN(D.round), count: true, online: true });
-      if (mine) { if (!mine.done) { G.subRound = D.round; markDone(); } G.phase = 'pour'; G.intro = null; const lin = CS.mix(mine.amts); G.result = { s: mine.s, de: mine.de, hex: mine.hex, lin, lab: CS.lab(lin), amts: mine.amts }; G.amts = mine.amts.slice(); scene.setMixed(mine.amts); G.phase = 'result'; setChip(); updateUI(); afterOnline(); }
+      G.gm = D.mode || 'normal';
+      newRound(tg, roundSub, { at: startAt(D), label: ofN(D.round) + (G.gm === 'reto' && tg ? ' · ' + t('challengeBy')(tg.by) : G.gm !== 'normal' ? ' · ' + modeName(G.gm) : ''), count: true, online: true });
+      if (mine) { if (!mine.done) { G.subRound = D.round; markDone(); } G.phase = 'pour'; G.intro = null; const lin = CS.mix(arr5(mine.amts)); G.result = { s: mine.s, de: mine.de, hex: mine.hex, lin, lab: CS.lab(lin), amts: arr5(mine.amts) }; G.amts = arr5(mine.amts).slice(); scene.setMixed(arr5(mine.amts)); G.phase = 'result'; setChip(); updateUI(); afterOnline(); }
     });
     return;
   }
   if (G.phase === 'result') afterOnline();
   if (isHost()) {
-    const live = players().filter((p) => p.online !== false), subs = subsOf(D.round);
+    const live = players().filter((p) => p.online !== false && !(D.mode === 'reto' && p.id === D.picker)), subs = subsOf(D.round);
     if (live.length && live.every((p) => subs[p.id] && subs[p.id].done)) setTimeout(() => { if (R.data && R.data.phase === 'play' && R.data.round === D.round) R.ref.child('phase').set('result'); }, 2500);
   }
 }
-function submitOnline(res, done) { const D = R.data; if (!D || D.phase !== 'play' || subsOf(D.round)[me]) return; G.subRound = D.round; R.ref.child('subs/' + D.round + '/' + me).set({ s: res.s, de: res.de, hex: res.hex, amts: res.amts, name: myName, done: !!done }); }
+function submitOnline(res, done) { const D = R.data; if (!D || D.phase !== 'play' || subsOf(D.round)[me]) return; G.subRound = D.round; R.ref.child('subs/' + D.round + '/' + me).set({ s: res.s, de: res.de, hex: res.hex, amts: res.amts, name: myName, done: !!done, t: firebase.database.ServerValue.TIMESTAMP }); }
 // called after my own reveal: only now may the round results be shown (to everybody at the same time)
 function markDone() { const D = R.data; if (!D || G.subRound === undefined) return; R.ref.child('subs/' + G.subRound + '/' + me + '/done').set(true); }
 function afterOnline() {
@@ -1555,34 +1926,36 @@ function afterOnline() {
     <div class="sh-k" style="margin-top:14px">${t('waitingOthers')}</div>
     <div class="plist">${list.map((p) => plRow(p, subs[p.id] && subs[p.id].done ? `<span class="tg ok">${t('done')}</span>` : `<span class="tg">${t('mixing')}</span>`)).join('')}</div>
     ${isHost() ? `<div class="btns one"><button class="btn ghost" id="oForce">${t('seeResults')}</button></div>` : ''}`;
-  lastSheetKey = 'wait'; openSheet(html);
+  lastSheetKey = 'wait'; openSheet(html + reactBar()); bindReacts();
   if ($('#oForce')) $('#oForce').onclick = () => R.ref.child('phase').set('result');
 }
 function renderResult() {
   const D = R.data;
-  if (G.roundKey !== D.seed + ':' + D.round) { G.roundKey = D.seed + ':' + D.round; const tg = targetFor(D.round); freshThen(() => { newRound(tg, roundSub); G.phase = 'result'; updateUI(); renderResult(); }); return; }
-  if (G.phase === 'pour' || G.phase === 'swap' || G.phase === 'locked' || G.phase === 'intro') { [...G.held].forEach(release); G.phase = 'result'; G.intro = null; updateUI(); }
+  if (G.roundKey !== D.seed + ':' + D.round) { G.roundKey = D.seed + ':' + D.round; const tg = targetFor(D.round); if (!tg) return; freshThen(() => { newRound(tg, roundSub); G.phase = 'result'; updateUI(); renderResult(); }); return; }
+  if (G.phase === 'pour' || G.phase === 'swap' || G.phase === 'locked' || G.phase === 'intro' || G.phase === 'spect') { [...G.held].forEach(release); G.phase = 'result'; G.intro = null; updateUI(); }
   if (G.phase === 'mixing' || G.phase === 'reveal') return;   // the reveal shows this when it's done
   const tg = G.target, subs = subsOf(D.round), ps = players(), tot = totals();
-  const rows = ps.filter((p) => subs[p.id] || p.online !== false).map((p) => ({ p, v: subs[p.id] })).sort((a, b) => (b.v ? b.v.s : -1) - (a.v ? a.v.s : -1));
-  const last = !!D.rounds && D.round + 1 >= D.rounds;
-  const mineAll = []; const n0 = D.rounds ? 0 : Math.max(0, D.round - 5), n1 = D.rounds || D.round + 1; for (let i = n0; i < n1; i++) { const s = subsOf(i)[me]; mineAll.push(i <= D.round && s ? { t: targetFor(i).hex, hex: s.hex, s: s.s, label: t('color') + ' ' + (i + 1) } : null); }
-  const my = G.result || (subs[me] ? (() => { const lin = CS.mix(subs[me].amts || [0, 0, 0, 0, 0]); return { s: subs[me].s, de: subs[me].de, hex: subs[me].hex, lab: CS.lab(lin), amts: subs[me].amts || [0, 0, 0, 0, 0] }; })() : null);
+  const pk = D.mode === 'reto' ? D.picker : null;
+  const rows = ps.filter((p) => subs[p.id] || p.online !== false).map((p) => ({ p, v: subs[p.id] })).sort((a, b) => (b.v ? b.v.s : -1) - (a.v ? a.v.s : -1) - (a.p.id === pk ? 1e3 : 0) + (b.p.id === pk ? 1e3 : 0));
+  const TR = totalRounds(D), last = !!TR && D.round + 1 >= TR;
+  const mineAll = []; const n0 = TR && TR <= 6 ? 0 : Math.max(0, D.round - 5), n1 = TR && TR <= 6 ? TR : D.round + 1; for (let i = n0; i < n1; i++) { const s = subsOf(i)[me]; mineAll.push(i <= D.round && s && targetFor(i) ? { t: targetFor(i).hex, hex: s.hex, s: s.s, label: t('color') + ' ' + (i + 1) } : null); }
+  const my = G.result || (subs[me] ? (() => { const lin = CS.mix(arr5(subs[me].amts)); return { s: subs[me].s, de: subs[me].de, hex: subs[me].hex, lab: CS.lab(lin), amts: arr5(subs[me].amts) }; })() : null);
+  const bw = bonusWinner(D.round); if (bw === me && G.bonusAwarded !== D.seed + D.round) { G.bonusAwarded = D.seed + D.round; award('speedy'); gainXP(5); }
   const myLine = my ? `<div class="myres"><i style="background:${esc(my.hex)}"></i><div><div class="sh-k">${t('yourRes')} · ΔE ${(+my.de).toFixed(1)}</div><div class="myt">${esc(my.tip || tipFor(my))}</div></div><b>${my.s}</b></div>` : '';
   const rd = (D.ready && D.ready[D.round]) || {}, live = ps.filter((p) => p.online !== false), nReady = live.filter((p) => rd[p.id]).length;
   const readyTag = (p) => (rd[p.id] ? '<span class="tg ok">✓</span>' : '');
   let btns;
   if (!rd[me]) btns = `<div class="btns${isHost() && !D.rounds ? '' : ' one'}">${isHost() && !D.rounds ? `<button class="btn ghost" id="rEnd">${t('endGame')}</button>` : ''}<button class="btn acc" id="rReady">${last ? t('toEnd') : t('cont')}</button></div>`;
   else btns = `<p class="fine" style="text-align:center">${t('waitReady')(nReady, live.length)}</p>${isHost() ? `<div class="btns${D.rounds ? ' one' : ''}">${D.rounds ? '' : `<button class="btn ghost" id="rEnd">${t('endGame')}</button>`}<button class="btn ghost" id="rSkip" ${Date.now() - (G.readyAt || 0) > 15000 ? '' : 'disabled'}>${t('skipWait')}</button></div>` : ''}`;
-  openSheet(`<div class="sh-row" style="align-items:center"><div><div class="sh-k">${ofN(D.round)}</div><div style="font:600 22px/1.15 var(--serif)">${esc(CS.nameText(tg.name, lang))}</div></div><div style="width:46px;height:46px;border-radius:12px;background:${tg.hex};flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></div></div>
+  openSheet(`<div class="sh-row" style="align-items:center"><div><div class="sh-k">${ofN(D.round)}</div><div style="font:600 22px/1.15 var(--serif)">${esc(CS.nameText(tg.name, lang))}</div>${pk ? `<div class="sh-k">${esc(t('challengeBy')(tg.by))}</div>` : ''}</div><div style="width:46px;height:46px;border-radius:12px;background:${tg.hex};flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></div></div>
     ${myLine}
-    <div class="plist">${rows.map(({ p, v }) => plRow(p, v ? `<span class="sc">${v.s}</span>` : `<span class="mut">${t('notPlayed')}</span>`, v ? `<div class="sw" style="background:${esc(v.hex)}"></div>` : '')).join('')}</div>
-    <div class="sh-line"><span>${t('recipe')}:</span> ${esc(recipeText(tg.amts))}</div>
+    <div class="plist">${rows.map(({ p, v }) => plRow(p, v ? `<span class="sc">${v.s}</span>` : p.id === pk ? `<span class="tg">🎯 ${t('challenger')}</span>` : `<span class="mut">${t('notPlayed')}</span>`, (p.id === bw ? '<span class="tg bolt">⚡+5</span>' : '') + (v ? `<div class="sw" style="background:${esc(v.hex)}"></div>` : ''), v ? recipeDots(v.amts) : '')).join('')}</div>
+    <div class="sh-line"><span>${t(pk ? 'bestRecipe' : 'recipe')}:</span> ${esc(recipeText(tg.amts))}${pk && tg.bestDE > 1.5 ? ` <span>· ΔE ${tg.bestDE.toFixed(1)} = 100</span>` : ''}</div>
     <div class="sh-k" style="margin-top:14px">${t('standings')}</div>
     <div class="plist">${ps.filter((p) => tot[p.id] !== undefined || p.online !== false).sort((a, b) => (tot[b.id] || 0) - (tot[a.id] || 0)).map((p, i) => plRow(p, `<span class="sc">${tot[p.id] || 0}</span>`, `<span class="mut" style="width:18px">${i + 1}.</span>${readyTag(p)}`)).join('')}</div>
     ${roundsGrid(mineAll)}
     ${btns}`);
-  lastSheetKey = 'result';
+  lastSheetKey = 'result'; $('#sheet').insertAdjacentHTML('beforeend', reactBar()); bindReacts();
   if ($('#rEnd')) $('#rEnd').onclick = () => R.ref.child('phase').set('end');
   if ($('#rReady')) $('#rReady').onclick = () => { snd.tick(0.5); vib(8); G.readyAt = Date.now(); R.ref.child('ready/' + D.round + '/' + me).set(true); };
   if ($('#rSkip')) { $('#rSkip').onclick = () => advanceRound(true); if ($('#rSkip').disabled) setTimeout(() => { if (R.data && R.data.phase === 'result' && lastSheetKey === 'result') renderResult(); }, 15200 - (Date.now() - (G.readyAt || 0))); }
@@ -1596,23 +1969,112 @@ function checkAdvance() {
 function advanceRound() {
   const D = R.data; if (!isHost() || !D || D.phase !== 'result' || R.advanced === D.seed + ':' + D.round) return;
   R.advanced = D.seed + ':' + D.round;
-  const last = !!D.rounds && D.round + 1 >= D.rounds;
+  const TR = totalRounds(D), last = !!TR && D.round + 1 >= TR;
   if (last) R.ref.child('phase').set('end');
+  else if (D.mode === 'reto') R.ref.update({ phase: 'pick', round: D.round + 1, picker: nextPicker(D.picker) });
   else R.ref.update({ phase: 'play', round: D.round + 1, roundStart: firebase.database.ServerValue.TIMESTAMP });
 }
+/* ---------- Reto: the challenger picks any colour, the others mix it ---------- */
+function renderPick() {
+  const D = R.data, key = D.seed + ':' + D.round + ':' + D.picker;
+  if (G.pickKey !== key) {
+    G.pickKey = key; G.roundKey = null; lastSheetKey = ''; [...G.held].forEach(release); G.intro = null;
+    G.target = null; G.result = null; $('#score').className = 'score'; setChip();
+    const go = () => { G.phase = 'pick'; updateUI(); if (R.data && R.data.phase === 'pick') { if (R.data.picker === me) openPicker(); else pickWait(); } };
+    if (scene.landed() > 0.01) freshThen(go); else go();
+    return;
+  }
+  if (D.picker !== me && G.phase === 'pick') pickWait();
+  // host: if the challenger has gone, pass the turn on
+  if (isHost()) { const p = players().find((x) => x.id === D.picker); if (!p || p.online === false) { const n = nextPicker(D.picker); if (n && n !== D.picker) R.ref.child('picker').set(n); } }
+}
+function pickWait() {
+  const D = R.data, p = players().find((x) => x.id === D.picker);
+  lastSheetKey = 'pickwait';
+  openSheet(`<div class="pickwait"><div class="pw-dots"><i></i><i></i><i></i></div><h2 style="text-align:center">${esc(t('picking')(p ? p.name : '…'))}</h2><p class="fine" style="text-align:center">${t('pickingSub')}</p></div>${reactBar()}`);
+  bindReacts();
+}
+function renderSpect() {
+  const D = R.data, key = D.seed + ':' + D.round, tg = targetFor(D.round);
+  if (!tg) return;
+  if (G.roundKey !== key) { G.roundKey = key; G.gm = 'reto'; G.target = tg; G.sub = roundSub; G.result = null; G.phase = 'spect'; $('#score').className = 'score'; setChip(); setTop(); updateUI(); scene.setLabel(roundSub()); }
+  const subs = subsOf(D.round), list = livePlayers().filter((p) => p.id !== me);
+  lastSheetKey = 'spect';
+  openSheet(`<div class="sh-k">${ofN(D.round)} · ${t('yourChallenge')}</div><div style="font:600 22px/1.15 var(--serif);margin-top:2px">${esc(CS.nameText(tg.name, lang))}</div>
+    <p class="fine">${t('waitMix')}</p>
+    <div class="plist">${list.map((p) => plRow(p, subs[p.id] && subs[p.id].done ? `<span class="tg ok">${t('done')}</span>` : `<span class="tg">${t('mixing')}</span>`)).join('')}</div>
+    ${isHost() ? `<div class="btns one"><button class="btn ghost" id="oForce">${t('seeResults')}</button></div>` : ''}${reactBar()}`);
+  bindReacts(); if ($('#oForce')) $('#oForce').onclick = () => R.ref.child('phase').set('result');
+  if (isHost() && list.length && list.every((p) => subs[p.id] && subs[p.id].done)) setTimeout(() => { if (R.data && R.data.phase === 'play' && R.data.round === D.round) R.ref.child('phase').set('result'); }, 2500);
+}
+// colour picker: saturation/brightness square + hue strip + hex, with a live "how close can paint get" preview
+const hsv2rgb = (h, s, v) => { const f = (n) => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); }; return [f(5), f(3), f(1)].map((x) => Math.round(x * 255)); };
+const rgb2hsv = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, mx ? d / mx : 0, mx]; };
+const toHex = (rgb) => '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
+const hexRgb = (hx) => { const n = parseInt(hx.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+function openPicker() {
+  const others = livePlayers().filter((p) => p.id !== me).map((p) => p.name).join(', ');
+  const QUICK = ['#c0392b', '#e67e22', '#f1c40f', '#7dbb3d', '#16a085', '#2980b9', '#6c5ce7', '#b0417a', '#8d6e63', '#95a5a6', '#2c3e50', '#f5cba7'];
+  let [h, s, v] = rgb2hsv(hexRgb(LS.get('pickHex', QUICK[Math.floor(Math.random() * QUICK.length)])));
+  lastSheetKey = 'picker';
+  openSheet(`<h2>${t('yourChallenge')}</h2><p class="mut" style="margin:2px 0 10px">${esc(t('pickFor')(others))}</p>
+    <div class="pk-prev"><div class="pk-sw" id="pkSw"><span id="pkName"></span></div><div class="pk-best"><i id="pkBest"></i><div><small>${t('closest')}</small><b id="pkBestTxt">…</b></div></div></div>
+    <canvas id="pkSV" class="pk-sv"></canvas><canvas id="pkHue" class="pk-hue"></canvas>
+    <div class="row" style="margin-top:10px"><input class="inp" id="pkHex" maxlength="7" autocomplete="off" spellcheck="false"><button class="btn ghost" id="pkRand" style="height:52px;flex:0 0 120px">🎲 ${t('random')}</button></div>
+    <div class="pk-quick">${QUICK.map((c) => `<button data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+    <div class="btns one"><button class="btn acc" id="pkGo">${t('challengeGo')}</button></div>`);
+  const sv = $('#pkSV'), hu = $('#pkHue'), dpr = Math.min(2, devicePixelRatio || 1);
+  const size = () => { for (const c of [sv, hu]) { const r = c.getBoundingClientRect(); c.width = Math.max(2, Math.round(r.width * dpr)); c.height = Math.max(2, Math.round(r.height * dpr)); } };
+  let bestT = 0;
+  const draw = () => {
+    if (!sv.isConnected) return;
+    const x = sv.getContext('2d'), W = sv.width, H = sv.height;
+    x.fillStyle = toHex(hsv2rgb(h, 1, 1)); x.fillRect(0, 0, W, H);
+    let g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.lineWidth = 3 * dpr; x.strokeStyle = v > 0.55 && s < 0.5 ? '#000' : '#fff'; x.beginPath(); x.arc(s * W, (1 - v) * H, 11 * dpr, 0, 7); x.stroke();
+    const y = hu.getContext('2d'), HW = hu.width, HH = hu.height, hg = y.createLinearGradient(0, 0, HW, 0);
+    for (let k = 0; k <= 6; k++) hg.addColorStop(k / 6, toHex(hsv2rgb(k * 60 % 360, 1, 1)));
+    y.fillStyle = hg; y.fillRect(0, 0, HW, HH);
+    y.lineWidth = 3 * dpr; y.strokeStyle = '#fff'; y.strokeRect(h / 360 * HW - 4 * dpr, 1.5 * dpr, 8 * dpr, HH - 3 * dpr);
+    const hex = toHex(hsv2rgb(h, s, v)), lab = CS.lab(CS.fromHex(hex));
+    $('#pkSw').style.background = hex; $('#pkName').textContent = CS.nameText(CS.named(lab, hex), lang); $('#pkName').style.color = lab[0] > 62 ? 'rgba(20,18,16,.7)' : 'rgba(255,255,255,.9)';
+    if (document.activeElement !== $('#pkHex')) $('#pkHex').value = hex.toUpperCase();
+    clearTimeout(bestT);
+    bestT = setTimeout(() => { if (!sv.isConnected) return; const b = CS.bestMix(lab, 0.3); $('#pkBest').style.background = CS.hex(CS.mix(b.amts)); $('#pkBestTxt').textContent = b.de <= 1.5 ? t('canNail') : t('cantNail')(b.de.toFixed(1)); }, 140);
+  };
+  const drag = (el, fn) => el.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} fn(e);
+    const mv = (ev) => fn(ev), up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+  drag(sv, (e) => { const r = sv.getBoundingClientRect(); s = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); v = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height)); draw(); });
+  drag(hu, (e) => { const r = hu.getBoundingClientRect(); h = Math.min(359.9, Math.max(0, (e.clientX - r.left) / r.width * 360)); draw(); });
+  $('#pkHex').oninput = (e) => { const m = /^#?([0-9a-f]{6})$/i.exec(e.target.value.trim()); if (m) { [h, s, v] = rgb2hsv(hexRgb('#' + m[1])); draw(); } };
+  document.querySelectorAll('.pk-quick button').forEach((b) => b.onclick = () => { [h, s, v] = rgb2hsv(hexRgb(b.dataset.c)); snd.tick(0.4); draw(); });
+  $('#pkRand').onclick = () => { h = Math.random() * 360; s = 0.25 + Math.random() * 0.7; v = 0.3 + Math.random() * 0.65; snd.tick(0.6); draw(); };
+  $('#pkGo').onclick = () => {
+    const DD = R.data; if (!DD || DD.phase !== 'pick' || DD.picker !== me) return;
+    const hex = toHex(hsv2rgb(h, s, v)), b = CS.bestMix(CS.lab(CS.fromHex(hex)), 1);
+    LS.set('pickHex', hex); award('reto'); snd.whoosh(true); vib([14]);
+    R.ref.update({ ['challenges/' + DD.round]: { hex, amts: b.amts, best: Math.round(b.de * 1000) / 1000, by: me, name: myName }, phase: 'play', roundStart: firebase.database.ServerValue.TIMESTAMP });
+  };
+  requestAnimationFrame(() => { size(); draw(); });
+}
+
 let endShown = null;
 function renderEnd() {
   const D = R.data; if (G.phase === 'mixing' || G.phase === 'reveal') return;
   G.phase = 'result'; updateUI(); $('#score').className = 'score';
-  const tot = totals(); players().forEach((p) => { if (tot[p.id] === undefined && p.online !== false) tot[p.id] = 0; }); const ps = players().filter((p) => tot[p.id] !== undefined).sort((a, b) => tot[b.id] - tot[a.id]), nPlayed = D.rounds ? Math.min(D.rounds, D.round + 1) : D.round + 1, max = nPlayed * 100;
+  const tot = totals(); players().forEach((p) => { if (tot[p.id] === undefined && p.online !== false) tot[p.id] = 0; }); const ps = players().filter((p) => tot[p.id] !== undefined).sort((a, b) => tot[b.id] - tot[a.id]), nPlayed = totalRounds(D) ? Math.min(totalRounds(D), D.round + 1) : D.round + 1, max = nPlayed * 100;
   const pod = [ps[1], ps[0], ps[2]].map((p, k) => (p ? `<div><div class="n">${esc(p.name)}</div><div class="bar" style="height:${[80, 120, 60][k]}px;background:${avColor(p.id)}">${[2, 1, 3][k]}</div></div>` : '<div></div>')).join('');
   openSheet(`<h2 style="text-align:center">${t('final')}</h2><p class="fine" style="text-align:center;margin:2px 0 0">${nPlayed} ${t('played')}</p><div class="podium">${pod}</div>
     <div class="plist">${ps.map((p, i) => plRow(p, `<span class="sc">${tot[p.id]}<small class="mut">/${max}</small></span>`, `<span class="mut" style="width:18px">${i + 1}.</span>`)).join('')}</div>
     <div class="btns${isHost() ? '' : ' one'}">${isHost() ? `<button class="btn acc" id="eAgain">${t('again')}</button>` : ''}<button class="btn ghost" id="eLeave">${t('leave')}</button></div>`);
-  lastSheetKey = 'end';
+  lastSheetKey = 'end'; $('#sheet').insertAdjacentHTML('afterbegin', reactBar()); bindReacts();
   if ($('#eAgain')) $('#eAgain').onclick = () => R.ref.update({ phase: 'lobby', round: 0, subs: null, ready: null, seed: Math.random().toString(36).slice(2) });
   $('#eLeave').onclick = () => leaveRoom();
-  if (endShown !== D.seed) { endShown = D.seed; if (ps.length > 1 && ps.some((p) => p.id === me)) { online.games++; if (ps[0].id === me) online.wins++; LS.set('online', online); } snd.reveal(100); if (ps[0] && ps[0].id === me) burst(innerWidth / 2, innerHeight * 0.4, ['#c8553a', '#f2d21a', '#1665b8', '#2f8f5b', '#d9ae55'], 90, 1.2); }
+  if (endShown !== D.seed) { endShown = D.seed; if (ps.length > 1 && ps.some((p) => p.id === me)) { online.games++; if (ps[0].id === me) { online.wins++; award('win'); } LS.set('online', online); } snd.reveal(100); if (ps[0] && ps[0].id === me) burst(innerWidth / 2, innerHeight * 0.4, ['#c8553a', '#f2d21a', '#1665b8', '#2f8f5b', '#d9ae55'], 90, 1.2); }
 }
 
 /* ---------- countdown (online, optional) ---------- */
@@ -1667,7 +2129,8 @@ function frame(now) {
     if (scene.ok) { scene.update(dt); scene.render(); }
     fxStep(dt);
     if (G.phase === 'pour') { const r = total() > 0 && !scene.busy(); if ($('#bMix').disabled === r) updateUI(); }
-    timerTick(); introTick();
+    timerTick(); introTick(); memTick();
+    { const tl = timeLeft(); music.setTempo(tl !== null && tl <= 10 && tl > 0 && G.phase === 'pour' ? 1.55 : 1); }
     // drop resolution on slow phones
     if (raw < 0.25) avg = avg * 0.95 + dt * 1000 * 0.05;
     // only if it is really struggling (under ~25 fps for 4 s) give up some supersampling; come back when smooth again
@@ -1689,9 +2152,9 @@ renderPots(); applyLang(); goHome();
 })();
 requestAnimationFrame(frame);
 const q = new URLSearchParams(location.search).get('sala');
-if (q && myName && cfg()) joinRoom(q);
+if (q && myName && cfg()) joinRoom(q); else if (q) showMulti();
 if (!LS.get('seenHelp', false)) setTimeout(showHelp, 600);
-window.__km = { G, R, scene, CS, doMix, press, release };
+window.__km = { G, R, scene, CS, doMix, press, release, music, snd };
 })();
 
 </script>
